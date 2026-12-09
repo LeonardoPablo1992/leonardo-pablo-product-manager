@@ -17,7 +17,7 @@
   --font:'Red Hat Display',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:auto;scroll-padding-top:130px}
 *{font-family:var(--font)}
 body{margin:0;background:#fff;color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p{margin:0}
@@ -320,6 +320,32 @@ section.block:last-of-type{padding-bottom:72px}
 .ch .body{display:none;padding:0 16px 14px 68px;font-size:14px;color:var(--fg-2)}
 .ch[data-open="true"] .body{display:block}
 
+
+/* tabs */
+nav .wrap.top{height:56px}
+.navr{display:flex;align-items:center;gap:10px}
+.dl-mini{font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;padding:7px 12px;border-radius:40px;box-shadow:inset 0 0 0 1.5px var(--navy);white-space:nowrap}
+.dl-mini:hover{background:var(--accent-bg)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:var(--fg-2);text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:40px;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+.tabs a:hover{color:var(--navy);background:var(--bg)}
+.tabs a[aria-selected="true"]{background:var(--navy);color:#fff}
+[data-tab][hidden]{display:none!important}
+main [data-tab] section.block:first-child,main section.block[data-tab]{padding-top:44px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
+.pager a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;color:var(--navy);padding:12px 18px;border-radius:12px;border:1px solid #e0f2fe;background:#fff;box-shadow:var(--shadow)}
+.pager a:hover{background:var(--accent-bg)}
+.pager a small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.dls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.dl{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;transition:transform .15s ease}
+.dl:hover{transform:translateY(-2px)}
+.dl .ico{width:56px;height:68px;border-radius:8px;background:var(--accent-bg);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--navy);flex:none;position:relative}
+.dl .ico::after{content:"";position:absolute;top:0;right:0;border-left:14px solid #bae6fd;border-bottom:14px solid #fff}
+.dl b{display:block;font-size:18px;color:var(--navy)}
+.dl span{display:block;font-size:13px;color:var(--fg-3);margin-top:2px}
+.dl .go{margin-left:auto;font-weight:800;color:var(--navy-2);white-space:nowrap;font-size:14px}
+@media (max-width:760px){.dls{grid-template-columns:1fr}.dl-mini{display:none}}
 /* hobbies */
 .hobbies{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .hob-h{display:flex;gap:16px;align-items:center}
@@ -349,7 +375,7 @@ section.block:last-of-type{padding-bottom:72px}
 .contact p{color:#d7eefc;margin-top:8px;max-width:56ch}
 footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
 
-@media (max-width:980px){.links{display:none}}
+
 @media (max-width:900px){
   .tl2{grid-template-columns:1fr}
   .hero .wrap,.about,.tl,.proj,.book,.cv,.mx-grid,.calc,.head{grid-template-columns:1fr}
@@ -378,26 +404,31 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
 <body>
 
 <nav aria-label="Principal">
-  <div class="wrap">
-    <a class="brand" href="#top">LEONARDO PABLO</a>
-    <div class="links">
-      <a href="#perfil" data-i18n="nAbout">Perfil</a>
-      <a href="#capacidades" data-i18n="nMap">Capacidades</a>
-      <a href="#trayectoria" data-i18n="nPath">Trayectoria</a>
-      <a href="#metodo" data-i18n="nFlow">Método</a>
-      <a href="#roi">ROI</a>
-      <a href="#portafolio" data-i18n="nWork">Portafolio</a>
-      <a href="#libro" data-i18n="nBook">Libro</a>
-      <a href="#hobbies">Hobbies</a>
-      <a href="#cv">CV</a>
-    </div>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="es" aria-pressed="true">ES</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  <div class="wrap top">
+    <a class="brand" href="#inicio">LEONARDO PABLO</a>
+    <div class="navr">
+      <a class="dl-mini" href="Leonardo_Pablo_CV.pdf" download data-i18n="dlCvS">Descargar CV</a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
+  <div class="wrap"><div class="tabs" role="tablist" id="tabs">
+    <a role="tab" href="#inicio" data-t="inicio" data-i18n="nHome">Inicio</a>
+    <a role="tab" href="#capacidades" data-t="capacidades" data-i18n="nMap">Capacidades</a>
+    <a role="tab" href="#trayectoria" data-t="trayectoria" data-i18n="nPath">Trayectoria</a>
+    <a role="tab" href="#metodo" data-t="metodo" data-i18n="nFlow">Método</a>
+    <a role="tab" href="#roi" data-t="roi">ROI</a>
+    <a role="tab" href="#portafolio" data-t="portafolio" data-i18n="nWork">Portafolio</a>
+    <a role="tab" href="#libro" data-t="libro" data-i18n="nBook">Libro</a>
+    <a role="tab" href="#hobbies" data-t="hobbies">Hobbies</a>
+    <a role="tab" href="#habilidades" data-t="habilidades" data-i18n="nSkills">Habilidades</a>
+    <a role="tab" href="#cv" data-t="cv" data-i18n="nCv">CV y descargas</a>
+  </div></div>
 </nav>
 
+<div data-tab="inicio" id="inicio">
 <header class="hero" id="top">
   <div class="wrap">
     <div>
@@ -409,6 +440,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
       <div class="cta">
         <a class="btn pri" href="#portafolio" data-i18n="hCta1">Ver portafolio</a>
         <a class="btn ghost" href="#roi" data-i18n="hCta2">Cómo mido el ROI</a>
+        <a class="btn ghost" href="Leonardo_Pablo_CV.pdf" download data-i18n="dlCvS">Descargar CV</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/leonardo-pablo-951233197/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
@@ -421,7 +453,6 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </header>
 
-<main>
 <section class="block" id="perfil">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">01</span><span data-i18n="aOver">Perfil</span></p><h2 data-i18n="aH">Producto, negocio e IA en un mismo perfil</h2></div><p data-i18n="aP">Economista con maestría en Big Data. Hablo el idioma del comité de dirección y el del equipo de desarrollo.</p></div>
@@ -439,8 +470,10 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
     </div>
   </div>
 </section>
+</div>
+<main>
 
-<section class="block" id="capacidades">
+<section class="block" id="capacidades" data-tab="capacidades">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">02</span><span data-i18n="mOver">Mapa de capacidades</span></p><h2 data-i18n="mH">Dónde aporto en el ciclo de un producto de IA</h2></div><p data-i18n="mP">Cinco etapas por cuatro capas: lo que entrego y la decisión de negocio que habilita cada una.</p></div>
     <div class="card">
@@ -450,7 +483,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="trayectoria">
+<section class="block" id="trayectoria" data-tab="trayectoria">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">03</span><span data-i18n="tOver">Trayectoria</span></p><h2 data-i18n="tH">10 años construyendo productos</h2></div></div>
     <div class="card">
@@ -474,7 +507,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="metodo">
+<section class="block" id="metodo" data-tab="metodo">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">04</span><span data-i18n="fOver">Método</span></p><h2 data-i18n="fH">Del discovery a la lista priorizada de oportunidades</h2></div><p data-i18n="fP">Cinco pasos, cada uno con un entregable y una pregunta de negocio que responder antes de pasar al siguiente.</p></div>
     <div class="card"><ol class="flow" id="flow"></ol></div>
@@ -502,7 +535,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="roi">
+<section class="block" id="roi" data-tab="roi">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">05</span><span data-i18n="rOver">Retorno de la inversión</span></p><h2 data-i18n="rH">Cómo mido el ROI de una iniciativa de IA</h2></div><p data-i18n="rP">El ROI se diseña en el discovery, no se inventa al final. Recorro cuatro capas, en este orden, y cada número lleva un sello de confianza.</p></div>
     <div class="layers" id="layers"></div>
@@ -548,7 +581,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="portafolio">
+<section class="block" id="portafolio" data-tab="portafolio">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">06</span><span data-i18n="pOver">Portafolio</span></p><h2 data-i18n="pH">Proyectos que he construido</h2></div><p data-i18n="pP">Cada proyecto, visto desde el negocio y contado con el flujo de producto.</p></div>
     <div class="card">
@@ -561,7 +594,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="libro">
+<section class="block" id="libro" data-tab="libro">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">07</span><span data-i18n="bOver">Curso propio</span></p><h2 data-i18n="bH">Libro interactivo: Curso AI Product Manager</h2></div><p data-i18n="bP">Un curso que diseñé y desarrollé para convertir a un product manager digital en un product manager de IA.</p></div>
     <div class="book">
@@ -581,23 +614,27 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="hobbies">
+<section class="block" id="hobbies" data-tab="hobbies">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">08</span><span data-i18n="hbOver">Hobbies</span></p><h2 data-i18n="hbH">Lo que construyo fuera del trabajo</h2></div><p data-i18n="hbP">Dos pasiones que también terminan en productos: los juegos y el entrenamiento.</p></div>
     <div class="hobbies" id="hobbiesBox"></div>
   </div>
 </section>
 
-<section class="block" id="habilidades">
+<section class="block" id="habilidades" data-tab="habilidades">
   <div class="wrap">
     <div class="head"><div><p class="over"><span class="idx">09</span><span data-i18n="sOver">Habilidades</span></p><h2 data-i18n="sH">Lo que llevo a cada producto</h2></div></div>
     <div class="skills" id="skills"></div>
   </div>
 </section>
 
-<section class="block" id="cv">
+<section class="block" id="cv" data-tab="cv">
   <div class="wrap">
-    <div class="head"><div><p class="over"><span class="idx">10</span>CV</p><h2 data-i18n="cvH">Currículum en resumen</h2></div></div>
+    <div class="head"><div><p class="over"><span class="idx">10</span>CV</p><h2 data-i18n="cvH">Currículum y descargas</h2></div></div>
+    <div class="dls">
+      <a class="card dl" href="Leonardo_Pablo_CV.pdf" download><span class="ico">PDF</span><div><b data-i18n="dlCv">Currículum vitae</b><span data-i18n="dlCvD">Versión completa en PDF · inglés</span></div><span class="go" data-i18n="dlGo">Descargar ↓</span></a>
+      <a class="card dl" href="Leonardo_Pablo_Cover_Letter.pdf" download><span class="ico">PDF</span><div><b data-i18n="dlCl">Carta de presentación</b><span data-i18n="dlClD">Cover letter en PDF · inglés</span></div><span class="go" data-i18n="dlGo2">Descargar ↓</span></a>
+    </div>
     <div class="cv">
       <div class="card"><h3 data-i18n="cvExp">Experiencia</h3><div id="cvExp"></div></div>
       <div class="card"><h3 data-i18n="cvEdu">Educación</h3><div id="cvEdu"></div>
@@ -606,13 +643,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="carta">
-  <div class="wrap">
-    <div class="head"><div><p class="over"><span class="idx">11</span><span data-i18n="lOver">Carta de presentación</span></p><h2 data-i18n="lH">En mis palabras</h2></div></div>
-    <div class="card letter" id="letter"></div>
-    <div class="center"><a class="btn navy" href="Leonardo_Pablo_Cover_Letter.pdf" download data-i18n="lDl">Descargar carta (PDF, inglés)</a></div>
-  </div>
-</section>
+
 </main>
 
 <section class="contact" id="contacto">
@@ -635,7 +666,7 @@ var PG='https://leonardopablo1992.github.io/';
 
 /* ---------- static UI strings (ES is read from the page) ---------- */
 var I={es:{},en:{
-nAbout:'Profile',nMap:'Capabilities',nPath:'Career',nFlow:'Method',nWork:'Portfolio',nBook:'Book',
+nHome:'Home',nSkills:'Skills',nCv:'Resume & downloads',dlCvS:'Download resume',dlCv:'Resume',dlCvD:'Full version in PDF · English',dlGo:'Download ↓',dlGo2:'Download ↓',dlCl:'Cover letter',dlClD:'Cover letter in PDF · English',nAbout:'Profile',nMap:'Capabilities',nPath:'Career',nFlow:'Method',nWork:'Portfolio',nBook:'Book',
 hOver:'Professional portfolio',hPitch:'I turn business problems into AI products that get used and pay for themselves. I lead agents end to end: client discovery, business case and ROI, design, launch and adoption.',hCta1:'See portfolio',hCta2:'How I measure ROI',
 st1:'years in product management',st2:'industries: fitness, fintech, insurance, retail and education',st3:'countries coordinated in one team: Mexico and Brazil',st4:'languages: Spanish, English and Portuguese',
 aOver:'Profile',aH:'Product, business and AI in one profile',aP:'Economist with a Master’s in Big Data. I speak the language of the leadership committee and of the development team.',
@@ -657,7 +688,7 @@ iVol:'Requests per month',iMin:'Minutes per request',iRed:'Reduction with the ag
 iTeam:'Team, per month',iInf:'Inference and tokens, per month',iLic:'Licenses and platform, per month',iCli:'Client effort and support, per month',iSet:'Initial investment (one-off)',iRamp:'Adoption ramp-up months',iCur:'Currency',
 pOver:'Portfolio',pH:'Projects I have built',pP:'Each project, seen from the business side and told through the product flow.',vmH:'Portfolio value map',vmN:'The letters match the types of gain in layer 0 of the ROI method.',
 bOver:'My own course',bH:'Interactive book: AI Product Manager Course',bP:'A course I designed and built to turn a digital product manager into an AI product manager.',bTag:'Digital book · ES / PT',bTitle:'From digital product manager to AI product manager',bDesc:'It explains AI from a product perspective: models, quality, costs and risks, with the judgment to make sound decisions.',bOpen:'Open the book',bRepo:'See repository',
-hbOver:'Hobbies',hbH:'What I build outside work',hbP:'Two passions that also end up as products: games and training.',sOver:'Skills',sH:'What I bring to every product',cvH:'Resume at a glance',cvExp:'Experience',cvEdu:'Education',cvLang:'Languages',
+hbOver:'Hobbies',hbH:'What I build outside work',hbP:'Two passions that also end up as products: games and training.',sOver:'Skills',sH:'What I bring to every product',cvH:'Resume and downloads',cvExp:'Experience',cvEdu:'Education',cvLang:'Languages',
 lOver:'Cover letter',lH:'In my own words',lDl:'Download letter (PDF)',kOver:'Contact',kH:'Let’s talk about your next AI product',kP:'I am based in Mexico City and work remotely with teams in any country.',kMail:'Email me'}};
 
 /* ---------- content ---------- */
@@ -1031,19 +1062,43 @@ function renderLetter(){var box=clear($('letter'));L().letter.forEach(function(p
 function renderHobbies(){var box=clear($('hobbiesBox'));L().hob.forEach(function(h){var c=el('div','card hob');var hd=el('div','hob-h');hd.appendChild(el('span','hob-e',h.e));var x=el('div');x.appendChild(el('p','over',h.k));x.appendChild(el('h3','',h.t));hd.appendChild(x);c.appendChild(hd);c.appendChild(el('p','hob-d',h.d));var tg=el('div','tags');h.tags.forEach(function(t){tg.appendChild(el('span','tag',t))});c.appendChild(tg);var lk=el('div','links2');h.l.forEach(function(l,j){var a=el('a','btn '+(j===0?'navy':'line'),l[1]);a.href=l[0];a.target='_blank';a.rel='noopener';lk.appendChild(a)});c.appendChild(lk);box.appendChild(c)})}
 function renderPillars(){var p=clear($('pillars'));L().pillars.forEach(function(x){p.appendChild(el('span','',x))})}
 
+
+/* ---------- tabs ---------- */
+var TABS=['inicio','capacidades','trayectoria','metodo','roi','portafolio','libro','hobbies','habilidades','cv'];
+var panels=[].slice.call(document.querySelectorAll('[data-tab]')),tabLinks=[].slice.call(document.querySelectorAll('#tabs a'));
+var ALIAS={top:'inicio',perfil:'inicio',contacto:null};
+function showTab(id,scroll){
+  if(ALIAS.hasOwnProperty(id))id=ALIAS[id];
+  if(!id||TABS.indexOf(id)<0)id='inicio';
+  panels.forEach(function(p){p.hidden=p.dataset.tab!==id});
+  tabLinks.forEach(function(a){var on=a.dataset.t===id;a.setAttribute('aria-selected',String(on));if(on&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'})});
+  renderPager(id);
+  if(scroll!==false)window.scrollTo(0,0);
+}
+function renderPager(id){
+  [].slice.call(document.querySelectorAll('.pager')).forEach(function(n){n.remove()});
+  var i=TABS.indexOf(id),panel=panels.filter(function(p){return p.dataset.tab===id})[0];if(!panel)return;
+  var host=panel.querySelector('section.block:last-of-type .wrap')||panel.querySelector('.wrap');if(id==='inicio')host=$('perfil').querySelector('.wrap');
+  var pg=el('div','pager');
+  function link(j,dir){var a=el('a');a.href='#'+TABS[j];var lbl=tabLinks[j].textContent;var s=el('span');s.appendChild(el('small','',dir<0?(lang==='es'?'Anterior':'Previous'):(lang==='es'?'Siguiente':'Next')));s.appendChild(document.createTextNode((dir<0?'← ':'')+lbl+(dir>0?' →':'')));a.appendChild(s);return a}
+  pg.appendChild(i>0?link(i-1,-1):el('span'));pg.appendChild(i<TABS.length-1?link(i+1,1):el('span'));host.appendChild(pg);
+}
+window.addEventListener('hashchange',function(){showTab(location.hash.slice(1))});
 var lb=[].slice.call(document.querySelectorAll('.lang button'));
 function setLang(l,save){
   lang=D[l]?l:'es';document.documentElement.lang=lang;
   nodes.forEach(function(n){var k=n.getAttribute('data-i18n');var t=I[lang][k];n.textContent=t!=null?t:I.es[k]});
   lb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
   renderPillars();renderMap();renderTL();renderFlow();renderMatrix();renderROIFrame();calcROI();renderVMap();renderProj();renderBook();renderHobbies();renderSkills();
-  rows('cvExp',L().exp);rows('cvEdu',L().edu);rows('cvLangs',L().langs);renderLetter();
+  rows('cvExp',L().exp);rows('cvEdu',L().edu);rows('cvLangs',L().langs);
+  var cur=tabLinks.filter(function(a){return a.getAttribute('aria-selected')==='true'})[0];if(cur)renderPager(cur.dataset.t);
   if(save){try{localStorage.setItem('lp-lang',lang)}catch(e){}}
 }
 lb.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
 $('roiForm').addEventListener('input',calcROI);$('roiForm').addEventListener('change',calcROI);
 var saved=null;try{saved=localStorage.getItem('lp-lang')}catch(e){}
 setLang(saved||'es',false);
+showTab(location.hash.slice(1));setTimeout(function(){window.scrollTo(0,0)},0);
 })();
 </script>
 </body>
