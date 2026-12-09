@@ -114,6 +114,50 @@ section.block:last-of-type{padding-bottom:72px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:40px;background:var(--bg);color:var(--navy)}
 
+/* gantt */
+.gtop{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:18px}
+.play{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:40px;padding:9px 16px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.play:hover{background:var(--navy-2)}
+.yr{font-size:30px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;min-width:74px}
+.slider{flex:1;min-width:200px;accent-color:var(--accent)}
+.gantt{display:grid;grid-template-columns:190px minmax(0,1fr);row-gap:10px;column-gap:14px;min-width:720px}
+.gantt-wrap{overflow-x:auto;padding-bottom:6px}
+.g-lab{font-size:13px;line-height:1.3;align-self:center}
+.g-lab b{display:block;font-size:14px;color:var(--fg)}
+.g-lab span{color:var(--fg-3)}
+.g-track{position:relative;height:42px;border-radius:8px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/11 - 1px),var(--line) calc(100%/11 - 1px),var(--line) calc(100%/11))}
+.g-bar{position:absolute;top:5px;bottom:5px;border-radius:8px;border:0;cursor:pointer;background:var(--navy);color:#fff;font-size:12px;font-weight:700;text-align:left;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s ease,box-shadow .2s ease,transform .15s ease}
+.g-bar:hover{transform:translateY(-1px)}
+.g-bar.edu{background:#8aa0bd}
+.g-bar.sel{background:var(--accent)}
+.g-bar.dim{opacity:.22}
+.g-bar.on{box-shadow:0 0 0 3px rgba(232,115,31,.35)}
+.g-axis{position:relative;height:20px;grid-column:2}
+.g-axis span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.g-head{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);border-radius:2px;pointer-events:none;transition:left .35s ease}
+.g-head::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.ynote{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ynote b{color:var(--navy)}
+.ynote .tag{background:var(--accent-bg);color:var(--accent-d)}
+.tl2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.bars{display:grid;gap:10px;margin-top:14px}
+.hbar{display:grid;grid-template-columns:150px 1fr 46px;gap:10px;align-items:center;border:0;background:transparent;padding:4px 6px;border-radius:8px;cursor:pointer;text-align:left;font-size:13px;color:var(--fg)}
+.hbar:hover,.hbar[aria-pressed="true"]{background:var(--bg)}
+.hbar .tr{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.hbar .fl{display:block;height:100%;border-radius:7px;background:var(--navy);transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.hbar .fl{animation:none}}
+.hbar[aria-pressed="true"] .fl{background:var(--accent)}
+.hbar output{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;padding:3px;border-radius:40px;background:var(--bg)}
+.seg button{border:0;background:transparent;border-radius:40px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--fg-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.rank{display:grid;gap:8px}
+.rank .hbar{grid-template-columns:26px 1fr 1.2fr 40px}
+.rank .n{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+.rank .n.qw{background:var(--accent)}
+.hide{display:none!important}
+
 /* flow */
 .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .flow li{position:relative;padding-right:18px;display:grid;gap:6px;align-content:start}
@@ -277,6 +321,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
 
 @media (max-width:980px){.links{display:none}}
 @media (max-width:900px){
+  .tl2{grid-template-columns:1fr}
   .hero .wrap,.about,.tl,.proj,.book,.cv,.mx-grid,.calc,.head{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr;gap:20px}
   .flow li{grid-template-columns:46px 1fr;column-gap:14px;padding-right:0}
@@ -337,8 +382,8 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>8+</b><span data-i18n="st1">años en gestión de producto</span></div>
-      <div class="stat"><b>5</b><span data-i18n="st2">industrias: fitness, fintech, seguros, retail y educación</span></div>
+      <div class="stat"><b data-count="10">10+</b><span data-i18n="st1">años en gestión de producto</span></div>
+      <div class="stat"><b data-count="5">5</b><span data-i18n="st2">industrias: fitness, fintech, seguros, retail y educación</span></div>
       <div class="stat"><b>2</b><span data-i18n="st3">países coordinados en un mismo equipo: México y Brasil</span></div>
       <div class="stat"><b>3</b><span data-i18n="st4">idiomas: español, inglés y portugués</span></div>
     </div>
@@ -376,10 +421,23 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
 
 <section class="block" id="trayectoria">
   <div class="wrap">
-    <div class="head"><div><p class="over"><span class="idx">03</span><span data-i18n="tOver">Trayectoria</span></p><h2 data-i18n="tH">Más de 8 años en gestión de producto</h2></div></div>
-    <div class="tl">
-      <div class="tl-list" id="tlList"></div>
+    <div class="head"><div><p class="over"><span class="idx">03</span><span data-i18n="tOver">Trayectoria</span></p><h2 data-i18n="tH">10 años construyendo productos</h2></div></div>
+    <div class="card">
+      <div class="gtop">
+        <button type="button" class="play" id="play"><span id="playIco">▶</span><span id="playTxt" data-i18n="tPlay">Recorrer 10 años</span></button>
+        <span class="yr" id="yr">2026</span>
+        <input class="slider" id="slider" type="range" min="2016" max="2026" step="1" value="2026" aria-label="Año">
+      </div>
+      <div class="gantt-wrap"><div class="gantt" id="gantt"></div></div>
+      <div class="ynote" id="ynote" aria-live="polite"></div>
+    </div>
+    <div class="tl2">
       <div class="card tl-detail" id="tlDetail" aria-live="polite"></div>
+      <div class="card">
+        <h3 style="font-size:18px;color:var(--navy)" data-i18n="domH">Años de experiencia por dominio</h3>
+        <p class="muted" style="margin-top:4px" data-i18n="domP">Calculado a partir de las fechas de cada puesto.</p>
+        <div class="bars" id="domains"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -392,10 +450,11 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
     <div class="card" style="margin-top:16px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:20px">
         <h3 style="font-size:22px;color:var(--navy)" data-i18n="mxH">Matriz impacto × esfuerzo</h3>
-        <p class="muted"><span class="sample" data-i18n="sample">Datos ilustrativos</span></p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sample" data-i18n="sample">Datos ilustrativos</span><div class="seg" id="mxSeg"><button type="button" data-v="mx" aria-pressed="true" data-i18n="mxT">Matriz</button><button type="button" data-v="rk" aria-pressed="false" data-i18n="rkT">Ranking</button></div></div>
       </div>
       <div class="mx-grid">
-        <div class="mx">
+        <div class="rank hide" id="rank"></div>
+        <div class="mx" id="mxBox">
           <div class="ylab"><span data-i18n="low">bajo</span><b data-i18n="imp">Impacto</b><span data-i18n="high">alto</span></div>
           <div class="plot" id="plot">
             <div class="qd tl"><b data-i18n="qtl">Ganancias rápidas</b><span data-i18n="qtlS">Hacer primero</span></div>
@@ -448,7 +507,8 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
       <div class="card">
         <div class="kpis" id="kpis"></div>
         <div class="formula" id="formula"></div>
-        <div class="chart" id="chart"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:16px"><div class="seg" id="roiSeg"><button type="button" data-v="a" aria-pressed="true" data-i18n="roiA">Acumulado</button><button type="button" data-v="m" aria-pressed="false" data-i18n="roiM">Mensual</button></div></div>
+        <div class="chart" id="chart" style="margin-top:6px"></div>
         <div class="legend" id="legend"></div>
         <div class="diag" id="diag" aria-live="polite"></div>
       </div>
@@ -549,7 +609,7 @@ l1h:'What AI taught me',l1p:'What models can and cannot do, how to scope realist
 l2h:'What data taught me',l2p:'Define the right KPIs, understand user behavior and let evidence, not opinion, drive decisions.',
 l3h:'How I work',l3p:'Agile, with multicultural teams between Mexico and Brazil, and as the bridge between development and client leadership.',
 mOver:'Capability map',mH:'Where I add value in an AI product’s lifecycle',mP:'Five stages across four layers: what I deliver and the business decision each one enables.',
-tOver:'Career',tH:'8+ years in product management',
+tOver:'Career',tH:'10 years building products',tPlay:'Play 10 years',domH:'Years of experience by domain',domP:'Calculated from the dates of each role.',mxT:'Matrix',rkT:'Ranking',rkP:'Priority = impact ÷ effort',roiA:'Cumulative',roiM:'Monthly',
 fOver:'Method',fH:'From discovery to a prioritized list of opportunities',fP:'Five steps, each with a deliverable and a business question to answer before moving on.',
 mxH:'Impact × effort matrix',sample:'Illustrative data',
 low:'low',high:'high',imp:'Impact',esf:'Effort',qtl:'Quick wins',qtlS:'Do first',qtr:'Strategic bets',qtrS:'Plan in phases',qbl:'Minor improvements',qblS:'If capacity allows',qbr:'Avoid',qbrS:'Do not prioritize now',
@@ -613,7 +673,7 @@ es:{
  seals:[['m','Medido','Log del agente o medición controlada','0%'],['e','Estimado','Modelo con supuesto escrito y muestra','−25%'],['d','Declarado','Percepción del área: no entra al consolidado','Excluido']],
  k:{hrs:'Horas liberadas',hrsS:'por mes',net:'Beneficio neto',netS:'por mes, ya con factor y sello',roi:'ROI 12 meses',roiS:'sobre el costo total',pay:'Payback',payS:'mes en que se recupera',payN:'más de 12 meses',mo:'mes'},
  fx:function(v){return v.vol+' atenciones × '+v.red+'% × '+v.min+' min = <strong>'+v.hrs+' h/mes</strong> · × '+v.ch+' por hora × factor '+v.f+' × (1 − '+v.d+') = <strong>'+v.net+' por mes</strong>'},
- lg:['Beneficio acumulado','Costo acumulado'],mlab:'M',
+ lg:['Beneficio acumulado','Costo acumulado'],lgM:['Beneficio del mes','Costo del mes'],mlab:'M',
  dg:{dec:'Con sello <strong>Declarado</strong> el resultado es potencial: no entra al consolidado hasta medir la línea base.',a4:'Con factor <strong>A4</strong> la hora liberada vale cero por definición. Es correcto cuando nadie deja de ser contratado ni cambia de actividad.',neg:'El ROI a 12 meses es negativo: revisa la rampa de adopción, el factor de captura o el costo del equipo antes de comprometer el número.',ok:'El número es defendible: tiene costo total, factor acordado y un sello que permite consolidarlo.',noc:'Sin costo informado no existe ROI, solo ahorro bruto.'},
  vmCols:['Proyecto','Problema de negocio','Usuario','Propuesta de valor','Tipo de ganancia','Métrica norte'],
  proj:[
@@ -644,6 +704,8 @@ es:{
  edu:[['Maestría en Big Data & Analytics','2022 – 2023'],['Licenciatura en Economía','2013 – 2019'],['Diplomado en Finanzas Corporativas','2019 – 2020']],
  langs:[['Español','Nativo'],['Inglés','C1'],['Portugués','B1, en curso']],
  tlL:['Alcance','Lo que me llevé'],
+ eduL:'Formación',edu2:[['Licenciatura en Economía',2013,2019.5],['Diplomado en Finanzas',2019.5,2021],['Maestría en Big Data',2022,2024]],in:'En',now:'hoy',
+ dom:[['Gestión de producto',[0,1,2,3]],['Fintech y crédito',[1,2]],['Retail y consumo',[1,3]],['Emprendimiento',[2]],['Agile / Scrum',[0,1]],['IA y agentes',[0]]],yrs:'años',
  letter:['Estimado equipo de selección:','Les escribo para expresar mi interés en unirme a su equipo. Soy un AI Product Manager que disfruta el momento en que el problema real de un cliente se convierte en un producto que la gente usa, y creo que mi experiencia liderando agentes de IA desde el discovery hasta producción puede aportar valor a su equipo.','En los últimos años he construido productos de punta a punta, y el camino que me trajo aquí no ha sido lineal. Cofundé una startup que diseñaba soluciones de crédito para pequeñas y medianas empresas, donde aprendí lo que significa ser dueño de un producto cuando cada decisión tiene un costo directo. Después lideré productos fintech y de crédito para clientes globales, trabajando con redes de pago y bancos en plataformas donde cumplimiento, riesgo y experiencia de usuario debían convivir. Hoy trabajo en un ambiente donde la IA es la herramienta que mejora la productividad y acelera la creación de valor.','En mi rol actual en Distrito lidero el ciclo completo de creación de agentes de IA para clientes enterprise. Empieza con el discovery: sentarme con equipos académicos, de tecnología y de operaciones para entender sus procesos y los dolores que de verdad los frenan. A partir de ahí construyo la propuesta de valor, defino el alcance y los casos de uso, y diseño el producto con el equipo de desarrollo, coordinando personas entre México y Brasil. He llevado un agente conversacional de piloto a producción, lo evolucioné de reactivo a proactivo y gestioné un ecosistema multiagente con un portafolio amplio de casos de uso interconectados, siempre con gobernanza y privacidad de datos al centro.','Este trabajo me enseñó dos cosas que hoy llevo a cada producto. De la IA aprendí a ser honesto sobre lo que los modelos pueden y no pueden hacer, a definir casos de uso realistas y a equilibrar desempeño con costo de tokens y ROI. Del análisis de datos aprendí a definir los KPIs correctos, leer el comportamiento del usuario y dejar que la evidencia, no la opinión, guíe las decisiones. También construyo con mis propias manos: uso herramientas como Claude Code y Cursor para prototipar, crear artefactos y probar ideas antes de que lleguen al backlog.','Lo que me entusiasma de esta oportunidad es aportar mi combinación de experiencia en producto, negocio e IA a nuevos retos, y aprender de un equipo que está construyendo el futuro de este campo.','Gracias por su tiempo y consideración. Con gusto platicaría sobre cómo puedo contribuir.','Saludos cordiales,']
 },
 en:{
@@ -694,7 +756,7 @@ en:{
  seals:[['m','Measured','Agent log or controlled measurement','0%'],['e','Estimated','Model with written assumption and sample','−25%'],['d','Declared','Area’s perception: not consolidated','Excluded']],
  k:{hrs:'Hours freed',hrsS:'per month',net:'Net benefit',netS:'per month, after factor and seal',roi:'12-month ROI',roiS:'on total cost',pay:'Payback',payS:'month it is recovered',payN:'over 12 months',mo:'month'},
  fx:function(v){return v.vol+' requests × '+v.red+'% × '+v.min+' min = <strong>'+v.hrs+' h/month</strong> · × '+v.ch+' per hour × factor '+v.f+' × (1 − '+v.d+') = <strong>'+v.net+' per month</strong>'},
- lg:['Cumulative benefit','Cumulative cost'],mlab:'M',
+ lg:['Cumulative benefit','Cumulative cost'],lgM:['Monthly benefit','Monthly cost'],mlab:'M',
  dg:{dec:'With a <strong>Declared</strong> seal the result is potential only: it is not consolidated until the baseline is measured.',a4:'With factor <strong>A4</strong> a freed-up hour is worth zero by definition. That is right when no one stops being hired or changes activity.',neg:'The 12-month ROI is negative: review the adoption ramp, the capture factor or the team cost before committing to the number.',ok:'The number is defensible: it has total cost, an agreed factor and a seal that allows consolidation.',noc:'Without cost there is no ROI, only gross savings.'},
  vmCols:['Project','Business problem','User','Value proposition','Type of gain','North-star metric'],
  proj:[
@@ -725,6 +787,8 @@ en:{
  edu:[['Master’s in Big Data & Analytics','2022 – 2023'],['Bachelor’s in Economics','2013 – 2019'],['Diploma in Corporate Finance','2019 – 2020']],
  langs:[['Spanish','Native'],['English','C1'],['Portuguese','B1, in progress']],
  tlL:['Scope','What I took away'],
+ eduL:'Education',edu2:[['Bachelor’s in Economics',2013,2019.5],['Diploma in Finance',2019.5,2021],['Master’s in Big Data',2022,2024]],in:'In',now:'present',
+ dom:[['Product management',[0,1,2,3]],['Fintech and credit',[1,2]],['Retail and consumer',[1,3]],['Entrepreneurship',[2]],['Agile / Scrum',[0,1]],['AI and agents',[0]]],yrs:'years',
  letter:['Dear Hiring Team,','I am writing to express my interest in joining your team. I am an AI Product Manager who enjoys the moment when a client’s real problem turns into a product that people actually use, and I believe my experience leading AI agents from discovery to production can add value to your team.','Over the past years I have built products end to end, and the path that got me here has been anything but linear. I co-founded a startup that designed credit solutions for small and medium businesses, where I learned what it means to own a product when every decision has a direct cost. Later, I led fintech and credit products for global clients, working with card networks and banks on platforms where compliance, risk and user experience had to coexist. Today I work in an environment where AI is the tool that boosts productivity and accelerates value creation.','In my current role at Distrito, I lead the full creation cycle of AI agents for enterprise clients. It starts with discovery: sitting with academic, technology and operations teams to understand their processes and the pain points that really slow them down. From there I build the value proposal, define the scope and use cases, and design the product with the development team, coordinating people between Mexico and Brazil. I have taken a conversational agent from pilot to production, evolved it from reactive to proactive, and managed a multi-agent ecosystem with a large portfolio of interconnected use cases, always with data governance and privacy compliance at the core.','This work has taught me two things I now bring to every product. From AI, I learned to be honest about what models can and cannot do, to scope realistic use cases, and to balance performance with token costs and ROI. From data analytics, I learned to define the right KPIs, read user behavior and let evidence, not opinion, drive decisions. I also build with my own hands: I use tools like Claude Code and Cursor to prototype, create artifacts and test ideas before they reach the backlog.','What excites me about this opportunity is the chance to bring my mix of product, business and AI experience to new challenges, and to learn from a team that is building the future of this space.','Thank you for your time and consideration. I would be glad to talk about how I can contribute.','Best regards,']
 }};
 
@@ -735,6 +799,7 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 function clear(n){while(n.firstChild)n.removeChild(n.firstChild);return n}
 var nodes=[].slice.call(document.querySelectorAll('[data-i18n]'));
 nodes.forEach(function(n){var k=n.getAttribute('data-i18n');if(!(k in I.es))I.es[k]=n.textContent});
+I.es.rkP='Prioridad = impacto ÷ esfuerzo';
 function L(){return D[lang]}
 function arrowSvg(){var ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('width','18');s.setAttribute('height','18');s.setAttribute('viewBox','0 0 20 20');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('aria-hidden','true');var p=document.createElementNS(ns,'path');p.setAttribute('d','M3 10h14M12 5l5 5-5 5');s.appendChild(p);return s}
 function shiftBox(a,b){var sh=el('div','shift');var x=el('div');x.appendChild(el('small','',L().asis));x.appendChild(document.createTextNode(a));sh.appendChild(x);sh.appendChild(arrowSvg());var y=el('div','to');y.appendChild(el('small','',L().tobe));y.appendChild(document.createTextNode(b));sh.appendChild(y);return sh}
@@ -748,20 +813,52 @@ function renderMap(){
   var o=clear($('cmapOut'));var so=d.stageOut;[so[stSel*2],so[stSel*2+1]].forEach(function(p){o.appendChild(el('b','',p[0]));o.appendChild(el('p','',p[1]))});
 }
 /* ---------- timeline ---------- */
+var TLD=[[2026,2027],[2021.92,2025.67],[2019,2024],[2016.25,2019]];
+var Y0=2016,Y1=2027,year=2026,domSel=-1,playT=null;
+function pct(y){return Math.max(0,Math.min(100,(y-Y0)/(Y1-Y0)*100))}
+function unionYears(ix){var iv=ix.map(function(i){return TLD[i].slice()}).sort(function(a,b){return a[0]-b[0]});var tot=0,cs=null,ce=null;iv.forEach(function(p){if(cs===null){cs=p[0];ce=p[1]}else if(p[0]<=ce){ce=Math.max(ce,p[1])}else{tot+=ce-cs;cs=p[0];ce=p[1]}});if(cs!==null)tot+=ce-cs;return tot}
 function renderTL(){
-  var d=L(),list=clear($('tlList'));
-  d.tl.forEach(function(it,i){var b=el('button','tl-item');b.type='button';b.setAttribute('aria-pressed',String(i===tlSel));b.appendChild(el('span','tl-dot'));var x=el('div');x.appendChild(el('b','',it.t));x.appendChild(el('span','',it.y+' · '+it.o));b.appendChild(x);b.addEventListener('click',function(){tlSel=i;renderTL()});list.appendChild(b)});
+  var d=L(),g=clear($('gantt')),order=[3,2,1,0];
+  var dom=domSel>=0?d.dom[domSel][1]:null;
+  order.forEach(function(i){var it=d.tl[i];var lab=el('div','g-lab');lab.appendChild(el('b','',it.t));lab.appendChild(el('span','',it.o));g.appendChild(lab);
+    var tr=el('div','g-track');var b=el('button','g-bar'+(i===tlSel?' sel':'')+(dom&&dom.indexOf(i)<0?' dim':'')+(year>=Math.floor(TLD[i][0])&&year<TLD[i][1]?' on':''),it.y);b.type='button';b.style.left=pct(TLD[i][0])+'%';b.style.width=(pct(TLD[i][1])-pct(TLD[i][0]))+'%';b.title=it.t+' · '+it.o+' · '+it.y;b.addEventListener('click',function(){tlSel=i;renderTL()});tr.appendChild(b);
+    var hd=el('div','g-head');hd.style.left=pct(year+.5)+'%';tr.appendChild(hd);g.appendChild(tr)});
+  var lab=el('div','g-lab');lab.appendChild(el('b','',d.eduL));g.appendChild(lab);
+  var tr=el('div','g-track');d.edu2.forEach(function(e){var b=el('div','g-bar edu'+(dom?' dim':''),e[0]);b.style.left=pct(e[1])+'%';b.style.width=(pct(e[2])-pct(e[1]))+'%';b.title=e[0];tr.appendChild(b)});var hd=el('div','g-head');hd.style.left=pct(year+.5)+'%';tr.appendChild(hd);g.appendChild(tr);
+  g.appendChild(el('div',''));var ax=el('div','g-axis');for(var y=Y0;y<=2026;y++){var s=el('span','',String(y));s.style.left=pct(y+.5)+'%';ax.appendChild(s)}g.appendChild(ax);
+  $('yr').textContent=String(year);$('slider').value=String(year);
+  var yn=clear($('ynote'));yn.appendChild(el('b','',d.in+' '+year+':'));
+  [3,2,1,0].forEach(function(i){if(year>=Math.floor(TLD[i][0])&&year<TLD[i][1])yn.appendChild(el('span','tag',d.tl[i].t+' · '+d.tl[i].o))});
+  d.edu2.forEach(function(e){if(year>=Math.floor(e[1])&&year<e[2])yn.appendChild(el('span','tag',e[0]))});
   var it=d.tl[tlSel],det=clear($('tlDetail'));
-  det.appendChild(el('h3','',it.t));det.appendChild(el('p','meta',it.o+' · '+it.y));det.appendChild(el('p','sum',it.sum));
+  det.appendChild(el('p','over',it.y));det.appendChild(el('h3','',it.t));det.appendChild(el('p','meta',it.o));det.appendChild(el('p','sum',it.sum));
   var ul=el('ul');it.pts.forEach(function(p){ul.appendChild(el('li','',p))});det.appendChild(ul);
-  var g=el('div','tl-grid');[[d.tlL[0],it.scope],[d.tlL[1],it.learn]].forEach(function(p){var c=el('div');c.appendChild(el('h4','',p[0]));c.appendChild(el('p','',p[1]));g.appendChild(c)});det.appendChild(g);
-  var tg=el('div','tags');it.tags.forEach(function(t){tg.appendChild(el('span','tag',t))});det.appendChild(tg);
+  var gg=el('div','tl-grid');[[d.tlL[0],it.scope],[d.tlL[1],it.learn]].forEach(function(p){var c=el('div');c.appendChild(el('h4','',p[0]));c.appendChild(el('p','',p[1]));gg.appendChild(c)});det.appendChild(gg);
+  var tg=el('div','tags');it.tags.forEach(function(x){tg.appendChild(el('span','tag',x))});det.appendChild(tg);
+  renderDomains();
 }
+function renderDomains(){
+  var d=L(),box=clear($('domains')),vals=d.dom.map(function(x){return unionYears(x[1])}),max=Math.max.apply(null,vals);
+  d.dom.forEach(function(x,i){var b=el('button','hbar');b.type='button';b.setAttribute('aria-pressed',String(i===domSel));b.appendChild(el('span','',x[0]));var tr=el('span','tr');var f=el('span','fl');tr.appendChild(f);b.appendChild(tr);b.appendChild(el('output','',num1(vals[i])));b.title=num1(vals[i])+' '+d.yrs;
+    b.addEventListener('click',function(){domSel=domSel===i?-1:i;renderTL()});box.appendChild(b);
+    f.style.width=(vals[i]/max*100)+'%'});
+}
+function setYear(y){year=y;renderTL()}
+function stopPlay(){if(playT){clearInterval(playT);playT=null}$('playIco').textContent='▶'}
+$('slider').addEventListener('input',function(){stopPlay();setYear(+this.value)});
+$('play').addEventListener('click',function(){if(playT){stopPlay();return}if(year>=2026)year=2015;$('playIco').textContent='❚❚';playT=setInterval(function(){if(year>=2026){stopPlay();return}setYear(year+1)},800)});
 /* ---------- flow + matrix ---------- */
 function renderFlow(){var f=clear($('flow'));L().flow.forEach(function(s,i){var li=el('li');li.appendChild(el('span','num',String(i+1)));li.appendChild(el('h3','',s[0]));li.appendChild(el('p','',s[1]));li.appendChild(el('p','q',s[2]));li.appendChild(el('span','out',s[3]));f.appendChild(li)})}
 function quad(o){return L().qs[o.imp>=3?(o.esf<3?0:1):(o.esf<3?2:3)]}
 function num1(v){return v.toFixed(1).replace('.',lang==='es'?',':'.')}
+var mxMode='mx',roiMode='a';
+function renderRank(){
+  var box=clear($('rank')),ops=L().opps.map(function(o,i){return {o:o,i:i,s:o.imp/o.esf}}).sort(function(a,b){return b.s-a.s}),max=ops[0].s;
+  var p=el('p','muted',I[lang].rkP||I.es.rkP||'');box.appendChild(p);
+  ops.forEach(function(x){var b=el('button','hbar');b.type='button';b.setAttribute('aria-pressed',String(x.i===oppSel));b.appendChild(el('span','n'+(x.o.imp>=3&&x.o.esf<3?' qw':''),String(x.i+1)));b.appendChild(el('span','',x.o.t));var tr=el('span','tr');var f=el('span','fl');tr.appendChild(f);b.appendChild(tr);b.appendChild(el('output','',num1(x.s)));b.addEventListener('click',function(){oppSel=x.i;renderMatrix()});box.appendChild(b);f.style.width=(x.s/max*100)+'%'});
+}
 function renderMatrix(){
+  $('rank').classList.toggle('hide',mxMode!=='rk');$('mxBox').classList.toggle('hide',mxMode!=='mx');if(mxMode==='rk')renderRank();
   var plot=$('plot');[].slice.call(plot.querySelectorAll('.dot')).forEach(function(n){n.remove()});
   L().opps.forEach(function(o,i){var b=el('button','dot'+(o.imp>=3&&o.esf<3?' qw':''),String(i+1));b.type='button';b.style.left=((o.esf-.5)/5*100)+'%';b.style.bottom=((o.imp-.5)/5*100)+'%';b.setAttribute('aria-pressed',String(i===oppSel));b.setAttribute('aria-label',(i+1)+'. '+o.t);b.addEventListener('click',function(){oppSel=i;renderMatrix()});plot.appendChild(b)});
   var o=L().opps[oppSel],box=clear($('opp'));
@@ -788,7 +885,7 @@ function calcROI(){
   var hrs=vol*(red/100)*(mi/60),bruto=hrs*ch*f,net=bruto*(1-(seal==='d'?0:desc));
   var cm=v('cTeam')+v('cInf')+v('cLic')+v('cCli'),setup=v('cSet');
   var acB=0,acC=0,pay=null,ser=[];
-  for(var t=1;t<=12;t++){var ado=1/(1+Math.exp(-(4.4/ramp)*(t-ramp/2)));acB+=net*ado;acC+=cm+(t===1?setup:0);if(pay===null&&acC>0&&acB>=acC)pay=t;ser.push([acB,acC])}
+  for(var t=1;t<=12;t++){var ado=1/(1+Math.exp(-(4.4/ramp)*(t-ramp/2)));var mb=net*ado,mc=cm+(t===1?setup:0);acB+=mb;acC+=mc;if(pay===null&&acC>0&&acB>=acC)pay=t;ser.push([acB,acC,mb,mc])}
   var roi=acC>0?(acB-acC)/acC:null;
   var k=clear($('kpis'));
   [[d.k.hrs,Math.round(hrs).toLocaleString(lang==='es'?'es-MX':'en-US'),d.k.hrsS],[d.k.net,money(net,cur),d.k.netS],[d.k.roi,roi===null?'—':Math.round(roi*100)+'%',d.k.roiS],[d.k.pay,pay?d.k.mo+' '+pay:d.k.payN,d.k.payS]].forEach(function(x,i){var c=el('div','kpi'+(i===2?' hi':''));c.appendChild(el('span','',x[0]));c.appendChild(el('b','',x[1]));c.appendChild(el('small','',x[2]));k.appendChild(c)});
@@ -803,6 +900,7 @@ function calcROI(){
   if(!dg.firstChild)add('ok',d.dg.ok);
 }
 function drawChart(ser,pay,cur){
+  if(roiMode==='m')return drawBars(ser,cur);
   var w=640,h=250,pl=52,pr=14,pt=14,pb=30,iw=w-pl-pr,ih=h-pt-pb;
   var max=Math.max.apply(null,ser.map(function(s){return Math.max(s[0],s[1])}).concat([1]));
   var X=function(i){return pl+iw*i/11},Y=function(val){return pt+ih-ih*val/max};
@@ -813,6 +911,23 @@ function drawChart(ser,pay,cur){
   $('chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="ROI 12m" style="font-family:inherit">'+g+'</svg>';
   var lg=clear($('legend'));[[L().lg[0],'#e8731f'],[L().lg[1],'#1f3a5f']].forEach(function(x){var s=el('span');var ic=el('i');ic.style.background=x[1];s.appendChild(ic);s.appendChild(document.createTextNode(x[0]));lg.appendChild(s)});
 }
+function drawBars(ser,cur){
+  var w=640,h=250,pl=52,pr=14,pt=14,pb=30,iw=w-pl-pr,ih=h-pt-pb;
+  var max=Math.max.apply(null,ser.map(function(s){return Math.max(s[2],s[3])}).concat([1]));
+  var bw=iw/12,g='';
+  for(var i=0;i<=4;i++){var y=pt+ih-ih*i/4;g+='<line x1="'+pl+'" y1="'+y+'" x2="'+(w-pr)+'" y2="'+y+'" stroke="#e3e6ea"/><text x="'+(pl-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#8a919b">'+short(max*i/4)+'</text>'}
+  ser.forEach(function(s,i){var x=pl+i*bw+bw*.14,b=(bw*.72-3)/2,hb=ih*s[2]/max,hc=ih*s[3]/max;
+    g+='<rect x="'+x+'" y="'+(pt+ih-hb)+'" width="'+b+'" height="'+Math.max(hb,1)+'" rx="3" fill="#e8731f"><title>'+L().mlab+(i+1)+': '+money(s[2],cur)+'</title></rect>';
+    g+='<rect x="'+(x+b+3)+'" y="'+(pt+ih-hc)+'" width="'+b+'" height="'+Math.max(hc,1)+'" rx="3" fill="#1f3a5f"><title>'+L().mlab+(i+1)+': '+money(s[3],cur)+'</title></rect>';
+    g+='<text x="'+(pl+i*bw+bw/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#525a66">'+L().mlab+(i+1)+'</text>'});
+  $('chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="ROI" style="font-family:inherit">'+g+'</svg>';
+  var lg=clear($('legend'));[[L().lgM[0],'#e8731f'],[L().lgM[1],'#1f3a5f']].forEach(function(x){var s=el('span');var ic=el('i');ic.style.background=x[1];ic.style.height='10px';ic.style.width='10px';s.appendChild(ic);s.appendChild(document.createTextNode(x[0]));lg.appendChild(s)});
+}
+function seg(id,fn){[].slice.call($(id).querySelectorAll('button')).forEach(function(b){b.addEventListener('click',function(){[].slice.call($(id).querySelectorAll('button')).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});fn(b.dataset.v)})})}
+seg('mxSeg',function(v){mxMode=v;renderMatrix()});
+seg('roiSeg',function(v){roiMode=v;calcROI()});
+/* count-up */
+(function(){var els=[].slice.call(document.querySelectorAll('[data-count]'));if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;els.forEach(function(e){var n=+e.dataset.count,suf=e.textContent.replace(/[0-9]/g,''),t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1100);e.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})})();
 /* ---------- portfolio ---------- */
 function renderVMap(){
   var d=L(),t=clear($('vmap')),th=el('thead'),tr=el('tr');d.vmCols.forEach(function(c){tr.appendChild(el('th','',c))});th.appendChild(tr);t.appendChild(th);
