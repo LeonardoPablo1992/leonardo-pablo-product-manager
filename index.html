@@ -320,6 +320,14 @@ section.block:last-of-type{padding-bottom:72px}
 .ch .body{display:none;padding:0 16px 14px 68px;font-size:14px;color:var(--fg-2)}
 .ch[data-open="true"] .body{display:block}
 
+/* hobbies */
+.hobbies{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hob-h{display:flex;gap:16px;align-items:center}
+.hob-e{width:56px;height:56px;border-radius:16px;background:var(--accent-bg);display:grid;place-items:center;font-size:28px;flex:none}
+.hob h3{font-size:22px;color:var(--navy);margin-top:2px}
+.hob-d{margin-top:16px;font-size:15px;color:#2b3038}
+@media (max-width:760px){.hobbies{grid-template-columns:1fr}}
+
 /* skills, cv, letter */
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .skills .card{padding:22px}
@@ -380,6 +388,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
       <a href="#roi">ROI</a>
       <a href="#portafolio" data-i18n="nWork">Portafolio</a>
       <a href="#libro" data-i18n="nBook">Libro</a>
+      <a href="#hobbies">Hobbies</a>
       <a href="#cv">CV</a>
     </div>
     <div class="lang" role="group" aria-label="Idioma / Language">
@@ -573,16 +582,23 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
+<section class="block" id="hobbies">
+  <div class="wrap">
+    <div class="head"><div><p class="over"><span class="idx">08</span><span data-i18n="hbOver">Hobbies</span></p><h2 data-i18n="hbH">Lo que construyo fuera del trabajo</h2></div><p data-i18n="hbP">Dos pasiones que también terminan en productos: los juegos y el entrenamiento.</p></div>
+    <div class="hobbies" id="hobbiesBox"></div>
+  </div>
+</section>
+
 <section class="block" id="habilidades">
   <div class="wrap">
-    <div class="head"><div><p class="over"><span class="idx">08</span><span data-i18n="sOver">Habilidades</span></p><h2 data-i18n="sH">Lo que llevo a cada producto</h2></div></div>
+    <div class="head"><div><p class="over"><span class="idx">09</span><span data-i18n="sOver">Habilidades</span></p><h2 data-i18n="sH">Lo que llevo a cada producto</h2></div></div>
     <div class="skills" id="skills"></div>
   </div>
 </section>
 
 <section class="block" id="cv">
   <div class="wrap">
-    <div class="head"><div><p class="over"><span class="idx">09</span>CV</p><h2 data-i18n="cvH">Currículum en resumen</h2></div></div>
+    <div class="head"><div><p class="over"><span class="idx">10</span>CV</p><h2 data-i18n="cvH">Currículum en resumen</h2></div></div>
     <div class="cv">
       <div class="card"><h3 data-i18n="cvExp">Experiencia</h3><div id="cvExp"></div></div>
       <div class="card"><h3 data-i18n="cvEdu">Educación</h3><div id="cvEdu"></div>
@@ -593,7 +609,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
 
 <section class="block" id="carta">
   <div class="wrap">
-    <div class="head"><div><p class="over"><span class="idx">10</span><span data-i18n="lOver">Carta de presentación</span></p><h2 data-i18n="lH">En mis palabras</h2></div></div>
+    <div class="head"><div><p class="over"><span class="idx">11</span><span data-i18n="lOver">Carta de presentación</span></p><h2 data-i18n="lH">En mis palabras</h2></div></div>
     <div class="card letter" id="letter"></div>
     <div class="center"><a class="btn navy" href="Leonardo_Pablo_Cover_Letter.pdf" download data-i18n="lDl">Descargar carta (PDF, inglés)</a></div>
   </div>
@@ -643,7 +659,7 @@ iVol:'Requests per month',iMin:'Minutes per request',iRed:'Reduction with the ag
 iTeam:'Team, per month',iInf:'Inference and tokens, per month',iLic:'Licenses and platform, per month',iCli:'Client effort and support, per month',iSet:'Initial investment (one-off)',iRamp:'Adoption ramp-up months',iCur:'Currency',
 pOver:'Portfolio',pH:'Projects I have built',pP:'Each project, seen from the business side and told through the product flow.',vmH:'Portfolio value map',vmN:'The letters match the types of gain in layer 0 of the ROI method.',
 bOver:'My own course',bH:'Interactive book: AI Product Manager Course',bP:'A course I designed and built to turn a digital product manager into an AI product manager.',bTag:'Digital book · ES / PT',bTitle:'From digital product manager to AI product manager',bDesc:'It explains AI from a product perspective: models, quality, costs and risks, with the judgment to make sound decisions.',bOpen:'Open the book',bRepo:'See repository',
-sOver:'Skills',sH:'What I bring to every product',cvH:'Resume at a glance',cvExp:'Experience',cvEdu:'Education',cvLang:'Languages',
+hbOver:'Hobbies',hbH:'What I build outside work',hbP:'Two passions that also end up as products: games and training.',sOver:'Skills',sH:'What I bring to every product',cvH:'Resume at a glance',cvExp:'Experience',cvEdu:'Education',cvLang:'Languages',
 lOver:'Cover letter',lH:'In my own words',lDl:'Download letter (PDF)',kOver:'Contact',kH:'Let’s talk about your next AI product',kP:'I am based in Mexico City and work remotely with teams in any country.',kMail:'Email me'}};
 
 /* ---------- content ---------- */
@@ -700,6 +716,18 @@ es:{
  dg:{dec:'Con sello <strong>Declarado</strong> el resultado es potencial: no entra al consolidado hasta medir la línea base.',a4:'Con factor <strong>A4</strong> la hora liberada vale cero por definición. Es correcto cuando nadie deja de ser contratado ni cambia de actividad.',neg:'El ROI a 12 meses es negativo: revisa la rampa de adopción, el factor de captura o el costo del equipo antes de comprometer el número.',ok:'El número es defendible: tiene costo total, factor acordado y un sello que permite consolidarlo.',noc:'Sin costo informado no existe ROI, solo ahorro bruto.'},
  vmCols:['Proyecto','Problema de negocio','Usuario','Propuesta de valor','Tipo de ganancia','Métrica norte'],
  proj:[
+  {n:'Agente educativo',t:'Agente educativo: acompañamiento académico con IA',kind:'Producto de IA en producción · Multiagente',
+   d:'Agente de IA que acompaña a cada estudiante durante su periodo académico: responde dudas, detecta riesgo de reprobar después de cada parcial y lo conecta con apoyo, dentro del LMS y en WhatsApp.',
+   prob:'El riesgo académico se detecta tarde, cuando el periodo ya terminó y ya no hay tiempo de actuar.',user:'Estudiantes universitarios y las coordinaciones que los acompañan.',val:'Acompañamiento personal a cualquier hora, con avisos proactivos a quien está en riesgo.',g:['C','D','E'],north:'% de estudiantes en riesgo contactados a tiempo',
+   canvas:[['Objetivo','Que ningún estudiante en riesgo pase el periodo sin apoyo'],['Alcance','Calificaciones, riesgo, tutor socrático, asesorías, calendario y derivación'],['Fuera de alcance','Agendar asesorías, trámites, pagos y crisis (deriva)'],['Parámetros','Multiagente, solo lectura, guardrails y privacidad (LFPDPPP)']],
+   s:['Educación superior: datos académicos dispersos y coordinaciones sin capacidad para dar seguimiento uno a uno.','Estudiantes, coordinación académica, TI y bienestar estudiantil.','Discovery con áreas académicas, de TI y de operaciones; casos de uso priorizados con matriz impacto × esfuerzo.',['El estudiante descubre que reprobó cuando ya no hay nada que hacer.','Después de cada parcial, el agente avisa, ofrece asesorías y repasa con un tutor socrático.'],'De piloto a producción, lanzado a estudiantes en septiembre de 2026 y proactivo por WhatsApp desde octubre de 2026.'],
+   l:[['https://leonardopablo1992.github.io/agente-educativo/','demo']]},
+  {n:'Demo WhatsApp',t:'Demo: el Agente educativo en WhatsApp',kind:'Prototipo interactivo · Caso de producto',
+   d:'Página que reconstruye el agente con datos ficticios: objetivos, alcance, parámetros, motor de riesgo, arquitectura, trayectoria del producto y un mock up interactivo de WhatsApp.',
+   prob:'Un producto con datos de cliente no se puede mostrar, y una presentación no transmite cómo se siente usarlo.',user:'Reclutadores, clientes potenciales y equipos de producto.',val:'Probar en un minuto lo que el agente hace, y lo que no hace, sin exponer ningún dato real.',g:['A','F'],north:'Escenarios probados por visita',
+   canvas:[['Canal','Página web pública en GitHub Pages'],['Interacción','7 escenarios de chat, texto libre y simulador de riesgo'],['Datos','100% ficticios, sin información de clientes'],['Reutilizable','Plantilla para presentar otros agentes']],
+   s:['Necesidad de mostrar un producto real sin romper la confidencialidad del cliente.','Personas que evalúan mi trabajo y quieren ver el producto funcionando.','Elegí los casos de uso que mejor explican el valor y los límites del agente.',['Capturas y diapositivas que no se pueden probar.','Un clon navegable con conversaciones de WhatsApp y reglas de riesgo que se pueden mover.'],'Sitio publicado con mock up de WhatsApp, motor de riesgo interactivo y trayectoria del producto en 8 etapas.'],
+   l:[['https://leonardopablo1992.github.io/agente-educativo/','live'],[GH+'agente-educativo','repo']]},
   {n:'Libro interactivo',t:'Libro interactivo del curso AI Product Manager',kind:'Producto educativo · PWA',
    d:'Libro digital de seis capítulos, en español y portugués, que se instala como app en el celular, guarda el avance y tiene audiolibro.',
    prob:'Los cursos de IA forman ingenieros y dejan fuera las decisiones de producto.',user:'Product managers digitales que quieren liderar productos de IA.',val:'Visión de producto sobre modelos, calidad, costos y riesgos, con práctica guiada.',g:['E','F'],north:'Secciones completadas por lector',
@@ -711,15 +739,11 @@ es:{
    prob:'Microempresas que casi no usan tecnología de gestión en un mercado POS que crece a doble dígito.',user:'Micronegocios que necesitan vender, cobrar y facturar desde el celular.',val:'El camino más simple para vender, cobrar y timbrar un CFDI 4.0 desde el primer día.',g:['A','E'],north:'Negocios activos que facturan cada mes',
    canvas:[['Canal','Celular primero, onboarding sin hardware'],['Diferenciador','Cumplimiento fiscal integrado'],['Competencia','Jugadores de pagos ya establecidos'],['Riesgo','Alta informalidad y baja adopción digital']],
    s:['Mercado POS mexicano con alta informalidad y microempresas con baja digitalización.','Dueños de micronegocios que venden, cobran y cumplen con el SAT.','Benchmark competitivo, fuentes públicas oficiales y matriz comparativa.',['Competir por funcionalidades contra jugadores de pagos establecidos.','Ser el camino más simple para vender, cobrar y facturar desde el primer día.'],'Presentación interactiva de 25 slides, roadmap, benchmark y demo del producto construida con Claude Code.'],
-   l:[[PG+'kiosko-mexico-caso/','live'],[GH+'kiosko-mexico-caso','repo']]},
-  {n:'Snake',t:'Snake: juego retro como app',kind:'Experimento de vibe coding · PWA',
-   d:'Juego estilo celular de los 2000 con 10 niveles, controles tipo cruceta y modo sin conexión.',
-   prob:'Validar cuánto acelera la IA el ciclo de idea a producto publicado.',user:'Cualquier persona con un celular, sin descargar nada.',val:'App instalable construida en horas, no en días.',g:['F'],north:'Tiempo de idea a versión publicada',
-   canvas:[['Canal','GitHub Pages, instalable en iPhone y Android'],['Aprendizaje','Vibe coding con revisión y control de versiones'],['Costo de operación','Cero: sitio estático con caché'],['Reutilizable','Patrón de PWA para otros prototipos']],
-   s:['Prototipado rápido con IA para medir hasta dónde llega el vibe coding con revisión.','Cualquier persona con un celular, sin pasar por una tienda de apps.','Probé el ciclo completo: idea, prototipo, pruebas en celular, instalación y actualizaciones.',['Una idea que normalmente tomaría días de desarrollo.','Una app instalable en horas, con caché para jugar sin internet.'],'Juego publicado, instalable en iPhone y Android, con 10 niveles.'],
-   l:[[PG+'snake/','live'],[GH+'snake','repo']]}],
+   l:[[PG+'kiosko-mexico-caso/','live'],[GH+'kiosko-mexico-caso','repo']]}],
  sl:['Contexto','Usuarios','Discovery','Dolor → propuesta','Entrega e impacto'],
- lbl:{live:'Ver en vivo',repo:'Repositorio'},
+ hob:[{e:'🎮',t:'Creación de juegos',k:'Vibe coding · PWA',d:'Construyo juegos con IA para probar ideas rápido. Snake es un juego estilo celular de los 2000, con 10 niveles, controles tipo cruceta y modo sin conexión, que se instala como app en iPhone y Android.',tags:['Snake','10 niveles','Sin conexión','Instalable'],l:[[PG+'snake/','Jugar Snake'],[GH+'snake','Repositorio']]},
+  {e:'🏋️',t:'ProTrainerPlus · Head Coach',k:'Entrenamiento · Producto propio',d:'Soy entrenador desde hace más de 12 años: fuerza y musculación, preparación deportiva para fondos largos y cortos, y cambio de hábito. ProTrainerPlus es mi sitio y portal de atletas, con un tablero de entrenamiento por persona.',tags:['Fuerza','Running y triatlón','Periodización','Portal de atletas'],l:[['https://headcoachleonardopablo.com/','Ver el sitio']]}],
+ lbl:{live:'Ver en vivo',repo:'Repositorio',demo:'Ver la demo'},
  book:{feats:['6 capítulos, introducción y apéndices','Ejercicios, notas y avance guardado','Se instala como app y funciona sin conexión','Audiolibro por sección'],
   ch:[['I','Introducción','Vocabulario base: cada concepto con definición, mecanismo técnico y un caso del día a día de un product manager.'],['1','Fundamentos de IA y modelos para product managers','Cómo funcionan los modelos y qué significa eso para las decisiones de producto.'],['2','Prompt engineering, selección de modelos y vibe coding con revisión','Cómo elegir un modelo, escribir buenos prompts y prototipar con IA sin perder control de calidad.'],['3','Arquitectura, infraestructura y nubes para productos de IA','Las piezas técnicas que un PM debe entender para conversar con ingeniería.'],['4','Producto de IA: tipos, evaluación, descubrimiento, experiencia y operación','Cómo descubrir, evaluar y operar productos de IA en producción.'],['5','Business case, gobierno, estrategia y liderazgo','ROI, costos, riesgos, gobierno de datos y cómo liderar la transformación.'],['6','Capstone: AI Product Dossier','Un proyecto final que integra todo el curso en un dossier de producto de IA.']]},
  skills:[['Inteligencia artificial',['Diseño y ciclo de vida de agentes','Selección y evaluación de LLMs','Costo y uso de tokens','ROI y business case de IA','Prompt engineering','IA conversacional y QA','Agentes de voz','Integraciones (MCP, Zapier)']],['Transformación con IA',['Transformación cognitiva','Gobernanza y privacidad de datos','Discovery de casos de uso','Ingeniería de valor','Vibe coding y prototipado','Creación de artefactos con IA','Automatización de flujos']],['Producto y negocio',['Discovery y dolores del cliente','Estrategia y roadmap','Agile / Scrum','Historias de usuario (Gherkin)','Go-to-market','KPIs y analítica de producto','Modelado financiero (TIR, VPN)']],['Herramientas',['Claude','Claude Code','Cursor','Antigravity','Visual Studio Code','ElevenLabs','Jira','Confluence','Miro','Power BI','Tableau','SQL','Python']]],
@@ -783,6 +807,18 @@ en:{
  dg:{dec:'With a <strong>Declared</strong> seal the result is potential only: it is not consolidated until the baseline is measured.',a4:'With factor <strong>A4</strong> a freed-up hour is worth zero by definition. That is right when no one stops being hired or changes activity.',neg:'The 12-month ROI is negative: review the adoption ramp, the capture factor or the team cost before committing to the number.',ok:'The number is defensible: it has total cost, an agreed factor and a seal that allows consolidation.',noc:'Without cost there is no ROI, only gross savings.'},
  vmCols:['Project','Business problem','User','Value proposition','Type of gain','North-star metric'],
  proj:[
+  {n:'Education agent',t:'Education agent: AI-powered academic support',kind:'AI product in production · Multi-agent',
+   d:'An AI agent that supports each student throughout the term: it answers questions, detects the risk of failing after each exam and connects them with help, inside the LMS and on WhatsApp.',
+   prob:'Academic risk is detected late, when the term is over and there is no time left to act.',user:'University students and the coordinators who support them.',val:'Personal support at any hour, with proactive alerts for students at risk.',g:['C','D','E'],north:'% of at-risk students reached in time',
+   canvas:[['Goal','No at-risk student goes through the term without support'],['Scope','Grades, risk, Socratic tutor, tutoring hours, calendar and hand-off'],['Out of scope','Booking sessions, admin tasks, payments and crises (hand-off)'],['Parameters','Multi-agent, read-only, guardrails and privacy (LFPDPPP)']],
+   s:['Higher education: scattered academic data and coordinators without capacity for one-to-one follow-up.','Students, academic coordination, IT and student wellbeing.','Discovery with academic, IT and operations areas; use cases prioritized with an impact × effort matrix.',['Students find out they failed when nothing can be done.','After each exam, the agent alerts them, offers tutoring and reviews with a Socratic tutor.'],'From pilot to production, launched to students in September 2026 and proactive on WhatsApp since October 2026.'],
+   l:[['https://leonardopablo1992.github.io/agente-educativo/','demo']]},
+  {n:'WhatsApp demo',t:'Demo: the Education agent on WhatsApp',kind:'Interactive prototype · Product case',
+   d:'A page that rebuilds the agent with fictional data: goals, scope, parameters, risk engine, architecture, product journey and an interactive WhatsApp mock-up.',
+   prob:'A product with client data cannot be shown, and a slide deck does not convey how it feels to use it.',user:'Recruiters, prospective clients and product teams.',val:'Try in one minute what the agent does, and what it does not, without exposing any real data.',g:['A','F'],north:'Scenarios tried per visit',
+   canvas:[['Channel','Public web page on GitHub Pages'],['Interaction','7 chat scenarios, free text and a risk simulator'],['Data','100% fictional, no client information'],['Reusable','Template to present other agents']],
+   s:['The need to show a real product without breaking client confidentiality.','People evaluating my work who want to see the product working.','I chose the use cases that best explain the agent’s value and its limits.',['Screenshots and slides that cannot be tried.','A browsable clone with WhatsApp conversations and adjustable risk rules.'],'A published site with a WhatsApp mock-up, an interactive risk engine and an 8-stage product journey.'],
+   l:[['https://leonardopablo1992.github.io/agente-educativo/','live'],[GH+'agente-educativo','repo']]},
   {n:'Interactive book',t:'Interactive book for the AI Product Manager course',kind:'Educational product · PWA',
    d:'A six-chapter digital book in Spanish and Portuguese that installs as a phone app, saves progress and includes an audiobook.',
    prob:'AI courses train engineers and leave out product decisions.',user:'Digital product managers who want to lead AI products.',val:'A product view of models, quality, costs and risks, with guided practice.',g:['E','F'],north:'Sections completed per reader',
@@ -794,15 +830,11 @@ en:{
    prob:'Micro-businesses barely use management technology in a POS market growing at double digits.',user:'Micro-businesses that need to sell, collect and invoice from their phone.',val:'The simplest way to sell, collect and issue a CFDI 4.0 e-invoice from day one.',g:['A','E'],north:'Active businesses invoicing every month',
    canvas:[['Channel','Mobile first, no-hardware onboarding'],['Differentiator','Built-in tax compliance'],['Competition','Established payment players'],['Risk','High informality and low digital adoption']],
    s:['A Mexican POS market with high informality and low digitization among micro-businesses.','Micro-business owners who sell, collect and comply with tax rules.','Competitive benchmark, official public sources and a comparison matrix.',['Competing on features against established payment players.','Being the simplest way to sell, collect and invoice from day one.'],'A 25-slide interactive presentation, roadmap, benchmark and a product demo built with Claude Code.'],
-   l:[[PG+'kiosko-mexico-caso/','live'],[GH+'kiosko-mexico-caso','repo']]},
-  {n:'Snake',t:'Snake: a retro game as an app',kind:'Vibe coding experiment · PWA',
-   d:'A 2000s phone-style game with 10 levels, D-pad controls and offline mode.',
-   prob:'Test how much AI speeds up the cycle from idea to published product.',user:'Anyone with a phone, without downloading anything.',val:'An installable app built in hours, not days.',g:['F'],north:'Time from idea to published version',
-   canvas:[['Channel','GitHub Pages, installable on iPhone and Android'],['Learning','Reviewed vibe coding and version control'],['Operating cost','Zero: static site with cache'],['Reusable','PWA pattern for other prototypes']],
-   s:['Rapid prototyping with AI to test how far reviewed vibe coding can go.','Anyone with a phone, without going through an app store.','I tested the full cycle: idea, prototype, phone testing, installation and updates.',['An idea that would normally take days of development.','An installable app in hours, cached to play without internet.'],'A published game, installable on iPhone and Android, with 10 levels.'],
-   l:[[PG+'snake/','live'],[GH+'snake','repo']]}],
+   l:[[PG+'kiosko-mexico-caso/','live'],[GH+'kiosko-mexico-caso','repo']]}],
  sl:['Context','Users','Discovery','Pain → proposal','Delivery and impact'],
- lbl:{live:'See it live',repo:'Repository'},
+ hob:[{e:'🎮',t:'Game making',k:'Vibe coding · PWA',d:'I build games with AI to test ideas quickly. Snake is a 2000s phone-style game with 10 levels, D-pad controls and offline mode, installable as an app on iPhone and Android.',tags:['Snake','10 levels','Offline','Installable'],l:[[PG+'snake/','Play Snake'],[GH+'snake','Repository']]},
+  {e:'🏋️',t:'ProTrainerPlus · Head Coach',k:'Training · Own product',d:'I have been a coach for more than 12 years: strength training, sports preparation for short and long distances, and habit change. ProTrainerPlus is my website and athlete portal, with a training dashboard for each person.',tags:['Strength','Running and triathlon','Periodization','Athlete portal'],l:[['https://headcoachleonardopablo.com/','See the website']]}],
+ lbl:{live:'See it live',repo:'Repository',demo:'See the demo'},
  book:{feats:['6 chapters, introduction and appendices','Exercises, notes and saved progress','Installs as an app and works offline','Audiobook per section'],
   ch:[['I','Introduction','Core vocabulary: each concept with a definition, the technical mechanism and an everyday product manager case.'],['1','AI and model fundamentals for product managers','How models work and what that means for product decisions.'],['2','Prompt engineering, model selection and reviewed vibe coding','How to choose a model, write good prompts and prototype with AI without losing quality control.'],['3','Architecture, infrastructure and clouds for AI products','The technical pieces a PM needs to understand to work with engineering.'],['4','AI products: types, evaluation, discovery, experience and operations','How to discover, evaluate and run AI products in production.'],['5','Business case, governance, strategy and leadership','ROI, costs, risks, data governance and how to lead the transformation.'],['6','Capstone: AI Product Dossier','A final project that brings the whole course together in an AI product dossier.']]},
  skills:[['Artificial intelligence',['Agent design and lifecycle','LLM selection and evaluation','Token usage and cost','AI ROI and business case','Prompt engineering','Conversational AI and QA','Voice agents','Integrations (MCP, Zapier)']],['AI transformation',['Cognitive transformation','Data governance and privacy','Use-case discovery','Value engineering','Vibe coding and prototyping','AI artifact creation','Workflow automation']],['Product and business',['Discovery and client pain points','Strategy and roadmap','Agile / Scrum','User stories (Gherkin)','Go-to-market','KPIs and product analytics','Financial modeling (IRR, NPV)']],['Tools',['Claude','Claude Code','Cursor','Antigravity','Visual Studio Code','ElevenLabs','Jira','Confluence','Miro','Power BI','Tableau','SQL','Python']]],
@@ -986,6 +1018,7 @@ function renderBook(){
 function renderSkills(){var s=clear($('skills'));L().skills.forEach(function(g){var c=el('div','card');c.appendChild(el('h3','',g[0]));var ch=el('div','chips');g[1].forEach(function(x){ch.appendChild(el('span','chip',x))});c.appendChild(ch);s.appendChild(c)})}
 function rows(id,arr){var b=clear($(id));arr.forEach(function(r){var d=el('div','row');d.appendChild(el('span','',r[0]));d.appendChild(el('span','',r[1]));b.appendChild(d)})}
 function renderLetter(){var box=clear($('letter'));L().letter.forEach(function(p){box.appendChild(el('p','',p))});box.appendChild(el('p','sig','Leonardo Pablo'))}
+function renderHobbies(){var box=clear($('hobbiesBox'));L().hob.forEach(function(h){var c=el('div','card hob');var hd=el('div','hob-h');hd.appendChild(el('span','hob-e',h.e));var x=el('div');x.appendChild(el('p','over',h.k));x.appendChild(el('h3','',h.t));hd.appendChild(x);c.appendChild(hd);c.appendChild(el('p','hob-d',h.d));var tg=el('div','tags');h.tags.forEach(function(t){tg.appendChild(el('span','tag',t))});c.appendChild(tg);var lk=el('div','links2');h.l.forEach(function(l,j){var a=el('a','btn '+(j===0?'navy':'line'),l[1]);a.href=l[0];a.target='_blank';a.rel='noopener';lk.appendChild(a)});c.appendChild(lk);box.appendChild(c)})}
 function renderPillars(){var p=clear($('pillars'));L().pillars.forEach(function(x){p.appendChild(el('span','',x))})}
 
 var lb=[].slice.call(document.querySelectorAll('.lang button'));
@@ -993,7 +1026,7 @@ function setLang(l,save){
   lang=D[l]?l:'es';document.documentElement.lang=lang;
   nodes.forEach(function(n){var k=n.getAttribute('data-i18n');var t=I[lang][k];n.textContent=t!=null?t:I.es[k]});
   lb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
-  renderPillars();renderMap();renderTL();renderFlow();renderMatrix();renderROIFrame();calcROI();renderVMap();renderProj();renderBook();renderSkills();
+  renderPillars();renderMap();renderTL();renderFlow();renderMatrix();renderROIFrame();calcROI();renderVMap();renderProj();renderBook();renderHobbies();renderSkills();
   rows('cvExp',L().exp);rows('cvEdu',L().edu);rows('cvLangs',L().langs);renderLetter();
   if(save){try{localStorage.setItem('lp-lang',lang)}catch(e){}}
 }
