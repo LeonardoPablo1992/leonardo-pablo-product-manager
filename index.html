@@ -4,75 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonardo Pablo · AI Product Manager</title>
-<meta name="description" content="Leonardo Pablo, AI Product Manager. CV, carta de presentación, portafolio de proyectos y trayectoria en producto.">
+<meta name="description" content="Leonardo Pablo, AI Product Manager. Estrategia, discovery, ROI y entrega de productos de IA. Portafolio, CV y carta de presentación.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#1f3a5f;--navy-2:#2c5282;--accent:#e8731f;--accent-bg:#fdf1e8;
-  --bg:#f4f5f7;--surface:#fff;--fg:#1a1a1a;--fg-2:#555b65;--fg-3:#8a9099;--line:#e3e6ea;
+  --navy:#1f3a5f;--navy-2:#2c5282;--navy-3:#0f2440;--accent:#e8731f;--accent-d:#b5530f;--accent-bg:#fdf1e8;
+  --ok:#1b8a5a;--ok-bg:#e8f5ef;--warn:#a86a00;--warn-bg:#fdf3e0;--bad:#b3261e;--bad-bg:#fdecea;
+  --bg:#f4f5f7;--surface:#fff;--fg:#1a1d22;--fg-2:#525a66;--fg-3:#8a919b;--line:#e3e6ea;
   --shadow:0 2px 20px rgba(16,32,56,.06);--r:16px;
   --font:'Red Hat Display',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p{margin:0}
 a{color:var(--navy-2)}
-button{font-family:inherit}
+button,input,select{font-family:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.over{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:28px}
+.muted{color:var(--fg-3);font-size:13px}
+.sample{display:inline-block;font-size:12px;font-weight:500;color:var(--fg-2);border:1px dashed var(--fg-3);border-radius:40px;padding:2px 10px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.brand{font-weight:800;color:var(--navy);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.brand{font-weight:800;color:var(--navy);text-decoration:none;letter-spacing:.04em;white-space:nowrap}
+.links{display:flex;gap:2px}
 .links a{color:var(--fg-2);text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .links a:hover{color:var(--navy);background:var(--bg)}
 .lang{display:inline-flex;padding:3px;border-radius:40px;background:var(--bg);flex:none}
 .lang button{border:0;background:transparent;border-radius:40px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--fg-2);cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
 
-/* hero */
-.hero{background:var(--navy);color:#fff;padding:72px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
-.over{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.hero h1{font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:12px 0 8px}
-.hero .role{font-size:20px;font-weight:500;color:#c9d6e8}
-.hero .pitch{font-size:18px;color:#e4ebf4;margin-top:20px;max-width:56ch}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+/* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 20px;border-radius:40px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
 .btn:active{transform:scale(.97)}
-.btn.pri{background:var(--accent);color:#fff}
-.btn.pri:hover{background:#cf6417}
-.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.pri{background:var(--accent);color:#fff}.btn.pri:hover{background:#cf6417}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.navy{background:var(--navy);color:#fff}.btn.navy:hover{background:var(--navy-2)}
+.btn.line{background:var(--surface);color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.btn.line:hover{background:var(--bg)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-3) 100%);color:#fff;padding:76px 0 68px}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:58px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:12px 0 8px}
+.hero .role{font-size:20px;font-weight:500;color:#c9d6e8}
+.hero .pitch{font-size:19px;color:#e4ebf4;margin-top:22px;max-width:54ch}
+.pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pillars span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:40px;background:rgba(255,255,255,.08);color:#dfe8f3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{background:rgba(255,255,255,.07);border-radius:var(--r);padding:20px}
-.stat b{display:block;font-size:36px;font-weight:800;line-height:1;color:#fff}
-.stat span{font-size:13px;color:#c9d6e8}
+.stat b{display:block;font-size:38px;font-weight:800;line-height:1;color:#fff}
+.stat span{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#c9d6e8}
 
 /* sections */
-section.block{padding:64px 0}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
-.head h2{font-size:32px;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-top:6px}
-.head p{color:var(--fg-2);max-width:60ch}
-.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:28px}
+section.block{padding:72px 0 0}
+section.block:last-of-type{padding-bottom:72px}
+.head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px 40px;margin-bottom:28px}
+.head h2{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-top:6px;line-height:1.15}
+.head p{color:var(--fg-2)}
+.idx{font-variant-numeric:tabular-nums;color:var(--fg-3);margin-right:8px}
 
 /* about */
-.about{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
-.about p{font-size:17px;color:#2b3038}
-.about p+p{margin-top:14px}
+.about{display:grid;grid-template-columns:1.45fr 1fr;gap:24px}
+.about .card p{font-size:17px;color:#2b3038}
+.about .card p+p{margin-top:14px}
 .learn{display:grid;gap:12px}
 .learn .card{padding:20px}
 .learn h3{font-size:15px;color:var(--navy);margin-bottom:4px}
 .learn p{font-size:14px;color:var(--fg-2)}
 
+/* capability map */
+.cmap{display:grid;grid-template-columns:140px repeat(5,minmax(0,1fr));gap:6px;min-width:860px}
+.cmap-wrap{overflow-x:auto;padding-bottom:4px}
+.cmap .stage{background:var(--navy);color:#fff;border-radius:10px;padding:12px;font-weight:700;font-size:14px;line-height:1.25;position:relative}
+.cmap .stage small{display:block;font-weight:500;font-size:11px;color:#c9d6e8;margin-top:2px;letter-spacing:.04em}
+.cmap .layer{display:flex;align-items:center;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);padding:0 8px}
+.cmap .cell{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4;color:#2b3038;transition:border-color .15s ease,background-color .15s ease}
+.cmap .cell.hl{border-color:var(--accent);background:var(--accent-bg)}
+.cmap .corner{font-size:11px;color:var(--fg-3);display:flex;align-items:flex-end;padding:0 8px 8px}
+.cmap button.stage{border:0;text-align:left;cursor:pointer;font-family:inherit}
+.cmap button.stage[aria-pressed="true"]{background:var(--accent)}
+.cmap-out{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:start}
+.cmap-out b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+
 /* timeline */
 .tl{display:grid;grid-template-columns:300px 1fr;gap:24px}
-.tl-list{display:grid;gap:8px;align-content:start;position:relative}
+.tl-list{display:grid;gap:8px;align-content:start}
 .tl-item{display:grid;grid-template-columns:14px 1fr;gap:14px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s ease}
 .tl-item:hover{border-color:var(--fg-3)}
 .tl-item[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
@@ -85,106 +108,196 @@ section.block{padding:64px 0}
 .tl-detail .sum{font-size:16px;margin-bottom:16px}
 .tl-detail ul{margin:0;padding-left:18px;display:grid;gap:8px}
 .tl-detail li::marker{color:var(--accent)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.tl-grid h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:4px}
+.tl-grid p{font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:40px;background:var(--bg);color:var(--navy)}
 
 /* flow */
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .flow li{position:relative;padding-right:18px;display:grid;gap:6px;align-content:start}
 .num{width:46px;height:46px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--navy);background:var(--surface);margin-bottom:6px;position:relative;z-index:1}
 .flow li:last-child .num{background:var(--accent);border-color:var(--accent);color:#fff}
 .flow li:not(:last-child)::before{content:"";position:absolute;top:22px;left:52px;right:14px;height:2px;background:var(--line)}
-.flow h3{font-size:16px;color:var(--fg)}
+.flow h3{font-size:16px}
 .flow p{font-size:14px;color:var(--fg-2)}
-.out{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-bg);color:#b5530f;border-radius:4px;padding:3px 8px;margin-top:4px}
+.flow .q{font-size:13px;font-style:italic;color:var(--navy-2)}
+.out{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-bg);color:var(--accent-d);border-radius:4px;padding:3px 8px;margin-top:4px}
+
+/* matrix */
+.mx-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.mx{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;gap:8px}
+.ylab,.xlab{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--fg-2)}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg)}
+.ylab b,.xlab b{font-size:13px;color:var(--fg)}
+.xlab{grid-column:2}
+.plot{position:relative;aspect-ratio:16/10;border-left:2px solid var(--fg);border-bottom:2px solid var(--fg);background:var(--surface)}
+.plot::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.plot::after{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--line)}
+.qd{position:absolute;width:50%;height:50%;padding:10px 12px;font-size:12px;line-height:1.3;color:var(--fg-2);display:flex;flex-direction:column}
+.qd b{font-size:13px;color:var(--fg)}
+.qd.tl{left:0;top:0;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}.qd.tl b{color:var(--accent-d)}
+.qd.tr{left:50%;top:0}.qd.bl{left:0;top:50%;justify-content:flex-end}.qd.br{left:50%;top:50%;justify-content:flex-end}
+.dot{position:absolute;z-index:2;width:30px;height:30px;transform:translate(-50%,50%);border-radius:50%;border:2px solid var(--surface);background:var(--navy);color:#fff;font-size:12px;font-weight:800;cursor:pointer;transition:box-shadow .15s ease}
+.dot.qw{background:var(--accent)}
+.dot:hover,.dot[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent)}
+.opp h3{font-size:19px;color:var(--navy);margin:6px 0 10px;line-height:1.25}
+.shift{display:grid;grid-template-columns:1fr 18px 1fr;gap:8px;margin-top:6px}
+.shift div{border-radius:8px;padding:10px 12px;font-size:14px;background:var(--bg)}
+.shift div.to{background:var(--accent-bg)}
+.shift small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:2px}
+.shift div.to small{color:var(--accent-d)}
+.shift svg{align-self:center;color:var(--fg-3)}
+.meters{display:grid;gap:8px;margin-top:14px}
+.meter{display:grid;grid-template-columns:70px 1fr 30px;gap:10px;align-items:center;font-size:12px;font-weight:500}
+.meter .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;border-radius:4px;background:var(--fg)}
+.meter.imp .fill{background:var(--accent)}
+.meter output{text-align:right;font-weight:800}
+.quad{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-bg);color:var(--accent-d);border-radius:4px;padding:4px 8px}
+
+/* roi */
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.layer-c{padding:20px;border-radius:0;background:var(--surface);border:1px solid var(--line);margin-left:-1px;position:relative}
+.layer-c:first-child{border-radius:14px 0 0 14px;margin-left:0}
+.layer-c:last-child{border-radius:0 14px 14px 0;background:var(--navy);border-color:var(--navy);color:#fff}
+.layer-c .ln{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+.layer-c h3{font-size:17px;margin:6px 0 6px}
+.layer-c p{font-size:14px;color:var(--fg-2)}
+.layer-c:last-child p{color:#c9d6e8}
+.layer-c:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;margin-top:-8px;width:16px;height:16px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:1}
+.roi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.roi3 .card{padding:22px}
+.roi3 h3{font-size:16px;color:var(--navy);margin-bottom:10px}
+.types{display:grid;gap:6px}
+.type{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:13px;line-height:1.35}
+.type b{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent-d);font-size:12px}
+.type span strong{display:block;font-size:13px;color:var(--fg)}
+.type span{color:var(--fg-2)}
+.ftable{width:100%;border-collapse:collapse;font-size:13px}
+.ftable td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ftable tr:last-child td{border-bottom:0}
+.ftable td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}
+.seal{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:40px}
+.seal.m{background:var(--ok-bg);color:var(--ok)}.seal.e{background:var(--warn-bg);color:var(--warn)}.seal.d{background:var(--bad-bg);color:var(--bad)}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;margin-top:16px}
+.calc h3{font-size:18px;color:var(--navy)}
+.fs{border:0;padding:0;margin:18px 0 0}
+.fs legend{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:10px;padding:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.f label{display:block;font-size:12px;font-weight:500;color:var(--fg-2);margin-bottom:4px}
+.f input,.f select{width:100%;font-size:14px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.f input:focus,.f select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,115,31,.12)}
+.f.full{grid-column:1/-1}
+.formula{margin-top:12px;font-size:13px;background:var(--bg);border-radius:8px;padding:10px 12px;color:var(--fg-2)}
+.formula strong{color:var(--fg)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{border-radius:12px;padding:14px;background:var(--bg)}
+.kpi span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.kpi b{display:block;font-size:24px;font-weight:800;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:12px;color:var(--fg-3);margin-top:2px}
+.kpi.hi{background:var(--navy)}.kpi.hi span,.kpi.hi small{color:#c9d6e8}.kpi.hi b{color:#fff}
+.chart{margin-top:16px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--fg-2);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.diag{margin-top:14px;display:grid;gap:8px}
+.alert{border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.45;border-left:3px solid}
+.alert.ok{background:var(--ok-bg);border-color:var(--ok);color:#115e3c}
+.alert.warn{background:var(--warn-bg);border-color:var(--warn);color:#6d4800}
+.alert.bad{background:var(--bad-bg);border-color:var(--bad);color:#7a1a14}
 
 /* portfolio */
-.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.vmap-wrap{overflow-x:auto}
+.vmap{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:820px}
+.vmap th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);padding:10px 12px;border-bottom:2px solid var(--navy)}
+.vmap td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+.vmap tr:last-child td{border-bottom:0}
+.vmap td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
+.gt{display:inline-flex;gap:4px;flex-wrap:wrap}
+.gt b{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent-d);font-size:12px}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
 .ptab{border:1px solid var(--line);background:var(--surface);border-radius:40px;padding:9px 18px;font-weight:700;font-size:14px;color:var(--fg-2);cursor:pointer}
 .ptab:hover{color:var(--navy);border-color:var(--fg-3)}
 .ptab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.proj{display:grid;grid-template-columns:1fr 1.25fr;gap:24px}
-.proj h3{font-size:26px;color:var(--navy);line-height:1.15}
-.proj .kind{margin:8px 0 14px}
-.proj .desc{font-size:16px;color:#2b3038}
-.proj .links2{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.btn.line{background:var(--surface);color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.btn.line:hover{background:var(--bg)}
-.btn.navy{background:var(--navy);color:#fff}
-.btn.navy:hover{background:var(--navy-2)}
-.steps{display:grid;gap:0}
+.proj{display:grid;grid-template-columns:1fr 1.25fr;gap:28px}
+.proj h3{font-size:26px;color:var(--navy);line-height:1.15;margin-top:8px}
+.proj .desc{font-size:16px;color:#2b3038;margin-top:14px}
+.canvas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.canvas div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4}
+.canvas h4{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);margin-bottom:3px}
+.links2{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.steps{display:grid}
 .step{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:0 0 16px;position:relative}
 .step:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
 .step .n{width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid var(--navy)}
 .step:last-child .n{background:var(--accent);border-color:var(--accent);color:#fff}
 .step h4{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-top:2px}
 .step p{font-size:15px;margin-top:2px}
-.shift{display:grid;grid-template-columns:1fr 18px 1fr;gap:8px;margin-top:6px}
-.shift div{border-radius:8px;padding:10px 12px;font-size:14px;background:var(--bg)}
-.shift div.to{background:var(--accent-bg)}
-.shift small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:2px}
-.shift div.to small{color:#b5530f}
-.shift svg{align-self:center;color:var(--fg-3)}
 
 /* book */
-.book{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:start}
-.book-cover{background:linear-gradient(150deg,var(--accent),#c4550c);color:#fff;border-radius:var(--r);padding:32px;min-height:100%;display:grid;align-content:space-between;gap:24px}
-.book-cover h3{font-size:30px;line-height:1.1;font-weight:800}
-.book-cover p{color:#fde6d4}
-.book-cover .feats{display:grid;gap:8px;font-size:14px}
-.book-cover .feats span{display:flex;gap:8px}
-.book-cover .feats span::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#fff;margin-top:8px}
-.chapters{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.book{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:stretch}
+.book-cover{background:linear-gradient(150deg,var(--accent),#c4550c);color:#fff;border-radius:var(--r);padding:32px;display:grid;align-content:space-between;gap:24px}
+.book-cover h3{font-size:30px;line-height:1.1;font-weight:800;margin-top:10px}
+.book-cover p{color:#fde6d4;margin-top:10px}
+.feats{display:grid;gap:8px;font-size:14px}
+.feats span{display:flex;gap:8px}
+.feats span::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#fff;margin-top:8px}
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
 .ch{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.ch button{width:100%;display:grid;grid-template-columns:40px 1fr 20px;gap:12px;align-items:center;text-align:left;background:transparent;border:0;padding:14px 16px;cursor:pointer;font-size:15px;font-weight:700;color:var(--fg)}
-.ch .cn{width:40px;height:40px;border-radius:10px;background:var(--accent-bg);color:#b5530f;display:grid;place-items:center;font-weight:800}
+.ch button{width:100%;display:grid;grid-template-columns:40px 1fr 20px;gap:12px;align-items:center;text-align:left;background:transparent;border:0;padding:12px 16px;cursor:pointer;font-size:15px;font-weight:700;color:var(--fg)}
+.ch .cn{width:40px;height:40px;border-radius:10px;background:var(--accent-bg);color:var(--accent-d);display:grid;place-items:center;font-weight:800}
 .ch .chev{transition:transform .2s ease;color:var(--fg-3)}
 .ch[data-open="true"] .chev{transform:rotate(180deg)}
-.ch .body{display:none;padding:0 16px 16px 68px;font-size:14px;color:var(--fg-2)}
+.ch .body{display:none;padding:0 16px 14px 68px;font-size:14px;color:var(--fg-2)}
 .ch[data-open="true"] .body{display:block}
 
-/* skills */
+/* skills, cv, letter */
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .skills .card{padding:22px}
 .skills h3{font-size:15px;color:var(--navy);margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:13px;font-weight:500;padding:5px 11px;border-radius:40px;background:var(--bg);color:#2b3038}
-
-/* cv */
 .cv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cv h3{font-size:15px;color:var(--navy);margin-bottom:10px}
-.cv .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.cv .row:first-of-type{border-top:0}
+.cv .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.cv .row:first-child{border-top:0}
 .cv .row span:last-child{color:var(--fg-3);white-space:nowrap}
-
-/* letter */
-.letter{max-width:760px;margin:0 auto;padding:44px 48px}
+.letter{max-width:780px;margin:0 auto;padding:44px 48px}
 .letter p{font-size:16px;color:#2b3038;margin-bottom:14px}
 .letter .sig{margin-top:22px;font-weight:800;color:var(--navy)}
-.letter-actions{display:flex;justify-content:center;margin-top:20px}
+.center{display:flex;justify-content:center;margin-top:20px}
 
-/* contact */
-.contact{background:var(--navy);color:#fff;padding:64px 0}
-.contact h2{font-size:34px;font-weight:800}
+.contact{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-3) 100%);color:#fff;padding:68px 0;margin-top:72px}
+.contact h2{font-size:36px;font-weight:800;margin-top:8px}
 .contact p{color:#c9d6e8;margin-top:8px;max-width:56ch}
 footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
 
+@media (max-width:980px){.links{display:none}}
 @media (max-width:900px){
-  .hero .wrap,.about,.tl,.proj,.book,.cv{grid-template-columns:1fr}
-  .skills{grid-template-columns:1fr 1fr}
+  .hero .wrap,.about,.tl,.proj,.book,.cv,.mx-grid,.calc,.head{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr;gap:20px}
   .flow li{grid-template-columns:46px 1fr;column-gap:14px;padding-right:0}
-  .flow li>*{grid-column:2}.flow li>.num{grid-column:1;grid-row:1/span 4;margin:0}
+  .flow li>*{grid-column:2}.flow li>.num{grid-column:1;grid-row:1/span 5;margin:0}
   .flow li::before{display:none}
+  .layers{grid-template-columns:1fr 1fr;gap:8px}
+  .layer-c,.layer-c:first-child,.layer-c:last-child{border-radius:14px;margin-left:0}
+  .layer-c::after{display:none}
+  .roi3{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
   .hero h1{font-size:44px}
-  .links{display:none}
 }
 @media (max-width:560px){
   .wrap{padding:0 16px}.card{padding:20px}.letter{padding:28px 22px}
-  .skills{grid-template-columns:1fr}.hero h1{font-size:38px}.head h2{font-size:26px}
+  .skills,.canvas,.fgrid,.tl-grid,.layers{grid-template-columns:1fr}
+  .hero h1{font-size:38px}.head h2{font-size:27px}
   .shift{grid-template-columns:1fr}.shift svg{transform:rotate(90deg);justify-self:center}
+  .plot{aspect-ratio:1/1}.qd span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{nav,.lang,.cta,.center{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
@@ -193,13 +306,14 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   <div class="wrap">
     <a class="brand" href="#top">LEONARDO PABLO</a>
     <div class="links">
-      <a href="#sobre-mi" data-i18n="nAbout">Sobre mí</a>
+      <a href="#perfil" data-i18n="nAbout">Perfil</a>
+      <a href="#capacidades" data-i18n="nMap">Capacidades</a>
       <a href="#trayectoria" data-i18n="nPath">Trayectoria</a>
-      <a href="#flujo" data-i18n="nFlow">Flujo de producto</a>
+      <a href="#metodo" data-i18n="nFlow">Método</a>
+      <a href="#roi">ROI</a>
       <a href="#portafolio" data-i18n="nWork">Portafolio</a>
-      <a href="#libro" data-i18n="nBook">Libro interactivo</a>
-      <a href="#cv" data-i18n="nCv">CV</a>
-      <a href="#carta" data-i18n="nLetter">Carta</a>
+      <a href="#libro" data-i18n="nBook">Libro</a>
+      <a href="#cv">CV</a>
     </div>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">ES</button>
@@ -214,29 +328,31 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
       <p class="over" data-i18n="hOver">Portafolio profesional</p>
       <h1>Leonardo Pablo</h1>
       <p class="role">AI Product Manager</p>
-      <p class="pitch" data-i18n="hPitch">Llevo problemas reales a productos que la gente usa. Lidero agentes de IA de punta a punta: discovery con el cliente, propuesta de valor, diseño, lanzamiento y adopción.</p>
+      <p class="pitch" data-i18n="hPitch">Convierto problemas de negocio en productos de IA que se usan y se pagan solos. Lidero agentes de punta a punta: discovery con el cliente, caso de negocio y ROI, diseño, lanzamiento y adopción.</p>
+      <div class="pillars" id="pillars"></div>
       <div class="cta">
         <a class="btn pri" href="#portafolio" data-i18n="hCta1">Ver portafolio</a>
-        <a class="btn ghost" href="#cv" data-i18n="hCta2">Ver CV</a>
+        <a class="btn ghost" href="#roi" data-i18n="hCta2">Cómo mido el ROI</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/leonardo-pablo-951233197/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
     <div class="stats">
       <div class="stat"><b>8+</b><span data-i18n="st1">años en gestión de producto</span></div>
       <div class="stat"><b>5</b><span data-i18n="st2">industrias: fitness, fintech, seguros, retail y educación</span></div>
-      <div class="stat"><b>3</b><span data-i18n="st3">proyectos propios publicados</span></div>
+      <div class="stat"><b>2</b><span data-i18n="st3">países coordinados en un mismo equipo: México y Brasil</span></div>
       <div class="stat"><b>3</b><span data-i18n="st4">idiomas: español, inglés y portugués</span></div>
     </div>
   </div>
 </header>
 
-<section class="block" id="sobre-mi">
+<main>
+<section class="block" id="perfil">
   <div class="wrap">
-    <div class="head"><div><p class="over" data-i18n="aOver">Sobre mí</p><h2 data-i18n="aH">Producto, negocio e IA en un mismo perfil</h2></div></div>
+    <div class="head"><div><p class="over"><span class="idx">01</span><span data-i18n="aOver">Perfil</span></p><h2 data-i18n="aH">Producto, negocio e IA en un mismo perfil</h2></div><p data-i18n="aP">Economista con maestría en Big Data. Hablo el idioma del comité de dirección y el del equipo de desarrollo.</p></div>
     <div class="about">
       <div class="card">
-        <p data-i18n="aP1">Soy economista, con maestría en Big Data &amp; Analytics. Mi camino incluye construir una startup, liderar productos en el mundo fintech y de crédito, y hoy trabajar en un ambiente donde la IA es la herramienta que mejora la productividad y acelera la creación de valor.</p>
-        <p data-i18n="aP2">Lidero el ciclo completo de creación de producto para agentes de IA: discovery con el cliente y análisis de dolores, propuesta de solución e ingeniería de valor, definición de alcance, casos de uso y roadmap, diseño y entrega, lanzamiento a producción y seguimiento de adopción.</p>
+        <p data-i18n="aP1">Mi camino incluye construir una startup, liderar productos en el mundo fintech y de crédito, y hoy trabajar en un ambiente donde la IA es la herramienta que mejora la productividad y acelera la creación de valor.</p>
+        <p data-i18n="aP2">Lidero el ciclo completo de creación de producto para agentes de IA: discovery con el cliente y análisis de dolores, propuesta de solución e ingeniería de valor, definición de alcance, casos de uso y roadmap, diseño y entrega, lanzamiento a producción y medición del retorno.</p>
         <p data-i18n="aP3">También construyo con mis propias manos: prototipo, creo artefactos y pruebo ideas con IA antes de que lleguen al backlog.</p>
       </div>
       <div class="learn">
@@ -248,9 +364,19 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="trayectoria" style="padding-top:0">
+<section class="block" id="capacidades">
   <div class="wrap">
-    <div class="head"><div><p class="over" data-i18n="tOver">Trayectoria</p><h2 data-i18n="tH">Más de 8 años en gestión de producto</h2></div><p data-i18n="tP">Elige una etapa para ver qué hice y qué aprendí.</p></div>
+    <div class="head"><div><p class="over"><span class="idx">02</span><span data-i18n="mOver">Mapa de capacidades</span></p><h2 data-i18n="mH">Dónde aporto en el ciclo de un producto de IA</h2></div><p data-i18n="mP">Cinco etapas por cuatro capas. Elige una etapa para ver qué entrego y qué decisión de negocio habilita.</p></div>
+    <div class="card">
+      <div class="cmap-wrap"><div class="cmap" id="cmap"></div></div>
+      <div class="cmap-out" id="cmapOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="trayectoria">
+  <div class="wrap">
+    <div class="head"><div><p class="over"><span class="idx">03</span><span data-i18n="tOver">Trayectoria</span></p><h2 data-i18n="tH">Más de 8 años en gestión de producto</h2></div><p data-i18n="tP">Elige una etapa para ver el alcance, los logros y lo que me llevé de cada una.</p></div>
     <div class="tl">
       <div class="tl-list" id="tlList"></div>
       <div class="card tl-detail" id="tlDetail" aria-live="polite"></div>
@@ -258,36 +384,104 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="flujo" style="padding-top:0">
+<section class="block" id="metodo">
   <div class="wrap">
-    <div class="head"><div><p class="over" data-i18n="fOver">Método</p><h2 data-i18n="fH">Mi flujo de producto</h2></div><p data-i18n="fP">Cinco pasos, cada uno con un entregable. Es el mismo flujo con el que presento cada proyecto del portafolio.</p></div>
-    <div class="card">
-      <ol class="flow" id="flow"></ol>
+    <div class="head"><div><p class="over"><span class="idx">04</span><span data-i18n="fOver">Método</span></p><h2 data-i18n="fH">Del discovery a la lista priorizada de oportunidades</h2></div><p data-i18n="fP">Cinco pasos, cada uno con un entregable y una pregunta de negocio que responder antes de pasar al siguiente.</p></div>
+    <div class="card"><ol class="flow" id="flow"></ol></div>
+
+    <div class="card" style="margin-top:16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:20px">
+        <h3 style="font-size:22px;color:var(--navy)" data-i18n="mxH">Matriz impacto × esfuerzo</h3>
+        <p class="muted"><span data-i18n="mxP">Cada punto es una oportunidad del discovery. Toca uno para abrir su ficha.</span> <span class="sample" data-i18n="sample">Datos ilustrativos</span></p>
+      </div>
+      <div class="mx-grid">
+        <div class="mx">
+          <div class="ylab"><span data-i18n="low">bajo</span><b data-i18n="imp">Impacto</b><span data-i18n="high">alto</span></div>
+          <div class="plot" id="plot">
+            <div class="qd tl"><b data-i18n="qtl">Ganancias rápidas</b><span data-i18n="qtlS">Hacer primero</span></div>
+            <div class="qd tr"><b data-i18n="qtr">Apuestas estratégicas</b><span data-i18n="qtrS">Planear por fases</span></div>
+            <div class="qd bl"><b data-i18n="qbl">Mejoras puntuales</b><span data-i18n="qblS">Si sobra capacidad</span></div>
+            <div class="qd br"><b data-i18n="qbr">Evitar</b><span data-i18n="qbrS">No priorizar ahora</span></div>
+          </div>
+          <div class="xlab"><span data-i18n="low">bajo</span><b data-i18n="esf">Esfuerzo</b><span data-i18n="high">alto</span></div>
+        </div>
+        <div class="opp" id="opp" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="block" id="portafolio" style="padding-top:0">
+<section class="block" id="roi">
   <div class="wrap">
-    <div class="head"><div><p class="over" data-i18n="pOver">Portafolio</p><h2 data-i18n="pH">Proyectos que he construido</h2></div><p data-i18n="pP">Cada proyecto, contado con el flujo de producto. Todos están publicados en mi GitHub.</p></div>
+    <div class="head"><div><p class="over"><span class="idx">05</span><span data-i18n="rOver">Retorno de la inversión</span></p><h2 data-i18n="rH">Cómo mido el ROI de una iniciativa de IA</h2></div><p data-i18n="rP">El ROI se diseña en el discovery, no se inventa al final. Recorro cuatro capas, en este orden, y cada número lleva un sello de confianza.</p></div>
+    <div class="layers" id="layers"></div>
+    <div class="roi3">
+      <div class="card"><h3 data-i18n="r1h">Capa 0 · Tipo de ganancia</h3><div class="types" id="types"></div></div>
+      <div class="card"><h3 data-i18n="r2h">Factor de captura de la hora liberada</h3><p class="muted" style="margin-bottom:8px" data-i18n="r2p">Una hora liberada no es dinero hasta que alguien decide qué pasa con ella.</p><table class="ftable" id="captura"></table></div>
+      <div class="card"><h3 data-i18n="r3h">Sello de confianza del dato</h3><table class="ftable" id="sellos"></table><p class="muted" style="margin-top:10px" data-i18n="r3p">El costo total incluye equipo, consumo de inferencia, licencias, esfuerzo del cliente y sostenimiento. Sin denominador no hay ROI, solo ahorro bruto.</p></div>
+    </div>
+
+    <div class="calc">
+      <div class="card">
+        <h3 data-i18n="cH">Calculadora de ROI</h3>
+        <p class="muted" style="margin-top:4px"><span data-i18n="cP">Cambia los supuestos y mira cómo se mueve el retorno a 12 meses.</span> <span class="sample" data-i18n="sample">Datos ilustrativos</span></p>
+        <form id="roiForm" onsubmit="return false">
+          <fieldset class="fs"><legend data-i18n="fs1">Capacidad liberada</legend><div class="fgrid">
+            <div class="f"><label for="vol" data-i18n="iVol">Atenciones por mes</label><input id="vol" type="number" min="0" step="100" value="15000"></div>
+            <div class="f"><label for="min" data-i18n="iMin">Minutos por atención</label><input id="min" type="number" min="0" step="1" value="10"></div>
+            <div class="f"><label for="red" data-i18n="iRed">Reducción con el agente (%)</label><input id="red" type="number" min="0" max="100" step="1" value="35"></div>
+            <div class="f"><label for="ch" data-i18n="iCh">Costo por hora</label><input id="ch" type="number" min="0" step="10" value="300"></div>
+            <div class="f"><label for="cap" data-i18n="iCap">Factor de captura</label><select id="cap"></select></div>
+            <div class="f"><label for="sel" data-i18n="iSel">Sello del dato</label><select id="sel"></select></div>
+          </div></fieldset>
+          <fieldset class="fs"><legend data-i18n="fs2">Costo total (denominador)</legend><div class="fgrid">
+            <div class="f"><label for="cTeam" data-i18n="iTeam">Equipo, por mes</label><input id="cTeam" type="number" min="0" step="1000" value="60000"></div>
+            <div class="f"><label for="cInf" data-i18n="iInf">Inferencia y tokens, por mes</label><input id="cInf" type="number" min="0" step="500" value="8000"></div>
+            <div class="f"><label for="cLic" data-i18n="iLic">Licencias y plataforma, por mes</label><input id="cLic" type="number" min="0" step="500" value="5000"></div>
+            <div class="f"><label for="cCli" data-i18n="iCli">Esfuerzo del cliente y sostenimiento, por mes</label><input id="cCli" type="number" min="0" step="500" value="17000"></div>
+            <div class="f"><label for="cSet" data-i18n="iSet">Inversión inicial (única)</label><input id="cSet" type="number" min="0" step="5000" value="150000"></div>
+            <div class="f"><label for="ramp" data-i18n="iRamp">Meses de rampa de adopción</label><input id="ramp" type="number" min="1" max="12" step="1" value="6"></div>
+            <div class="f full"><label for="cur" data-i18n="iCur">Moneda</label><select id="cur"><option value="MXN">MXN · Peso mexicano</option><option value="USD">USD · US dollar</option><option value="BRL">BRL · Real</option></select></div>
+          </div></fieldset>
+        </form>
+      </div>
+      <div class="card">
+        <div class="kpis" id="kpis"></div>
+        <div class="formula" id="formula"></div>
+        <div class="chart" id="chart"></div>
+        <div class="legend" id="legend"></div>
+        <div class="diag" id="diag" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="portafolio">
+  <div class="wrap">
+    <div class="head"><div><p class="over"><span class="idx">06</span><span data-i18n="pOver">Portafolio</span></p><h2 data-i18n="pH">Proyectos que he construido</h2></div><p data-i18n="pP">Primero el mapa de valor del portafolio desde la visión de negocio. Después, cada proyecto contado con el flujo de producto.</p></div>
+    <div class="card">
+      <h3 style="font-size:18px;color:var(--navy);margin-bottom:14px" data-i18n="vmH">Mapa de valor del portafolio</h3>
+      <div class="vmap-wrap"><table class="vmap" id="vmap"></table></div>
+      <p class="muted" style="margin-top:12px" data-i18n="vmN">Las letras corresponden a los tipos de ganancia de la capa 0 del método de ROI.</p>
+    </div>
     <div class="ptabs" id="ptabs" role="group"></div>
     <div class="card proj" id="proj" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="block" id="libro" style="padding-top:0">
+<section class="block" id="libro">
   <div class="wrap">
-    <div class="head"><div><p class="over" data-i18n="bOver">Curso propio</p><h2 data-i18n="bH">Libro interactivo: Curso AI Product Manager</h2></div><p data-i18n="bP">Un curso que diseñé y desarrollé para convertir a un product manager digital en un product manager de IA.</p></div>
+    <div class="head"><div><p class="over"><span class="idx">07</span><span data-i18n="bOver">Curso propio</span></p><h2 data-i18n="bH">Libro interactivo: Curso AI Product Manager</h2></div><p data-i18n="bP">Un curso que diseñé y desarrollé para convertir a un product manager digital en un product manager de IA.</p></div>
     <div class="book">
       <div class="book-cover">
         <div>
-          <p class="over" style="color:#fff;opacity:.8" data-i18n="bTag">Libro digital · ES / PT</p>
-          <h3 style="margin-top:10px" data-i18n="bTitle">De product manager digital a product manager de IA</h3>
-          <p style="margin-top:10px" data-i18n="bDesc">Explica la IA desde la visión de producto: modelos, calidad, costos y riesgos, con el criterio para tomar decisiones sólidas.</p>
+          <p class="over" style="color:#fff;opacity:.85" data-i18n="bTag">Libro digital · ES / PT</p>
+          <h3 data-i18n="bTitle">De product manager digital a product manager de IA</h3>
+          <p data-i18n="bDesc">Explica la IA desde la visión de producto: modelos, calidad, costos y riesgos, con el criterio para tomar decisiones sólidas.</p>
         </div>
         <div class="feats" id="bFeats"></div>
         <div class="cta" style="margin-top:0">
-          <a class="btn" style="background:#fff;color:#b5530f" href="https://leonardopablo1992.github.io/interactivobool-caipm/" target="_blank" rel="noopener" data-i18n="bOpen">Abrir el libro</a>
+          <a class="btn" style="background:#fff;color:var(--accent-d)" href="https://leonardopablo1992.github.io/interactivobool-caipm/" target="_blank" rel="noopener" data-i18n="bOpen">Abrir el libro</a>
           <a class="btn ghost" href="https://github.com/LeonardoPablo1992/interactivobool-caipm" target="_blank" rel="noopener" data-i18n="bRepo">Ver repositorio</a>
         </div>
       </div>
@@ -296,16 +490,16 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="habilidades" style="padding-top:0">
+<section class="block" id="habilidades">
   <div class="wrap">
-    <div class="head"><div><p class="over" data-i18n="sOver">Habilidades</p><h2 data-i18n="sH">Lo que llevo a cada producto</h2></div></div>
+    <div class="head"><div><p class="over"><span class="idx">08</span><span data-i18n="sOver">Habilidades</span></p><h2 data-i18n="sH">Lo que llevo a cada producto</h2></div></div>
     <div class="skills" id="skills"></div>
   </div>
 </section>
 
-<section class="block" id="cv" style="padding-top:0">
+<section class="block" id="cv">
   <div class="wrap">
-    <div class="head"><div><p class="over">CV</p><h2 data-i18n="cvH">Currículum en resumen</h2></div></div>
+    <div class="head"><div><p class="over"><span class="idx">09</span>CV</p><h2 data-i18n="cvH">Currículum en resumen</h2></div></div>
     <div class="cv">
       <div class="card"><h3 data-i18n="cvExp">Experiencia</h3><div id="cvExp"></div></div>
       <div class="card"><h3 data-i18n="cvEdu">Educación</h3><div id="cvEdu"></div>
@@ -314,13 +508,14 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
   </div>
 </section>
 
-<section class="block" id="carta" style="padding-top:0">
+<section class="block" id="carta">
   <div class="wrap">
-    <div class="head"><div><p class="over" data-i18n="cOver">Carta de presentación</p><h2 data-i18n="cH">En mis palabras</h2></div></div>
+    <div class="head"><div><p class="over"><span class="idx">10</span><span data-i18n="lOver">Carta de presentación</span></p><h2 data-i18n="lH">En mis palabras</h2></div></div>
     <div class="card letter" id="letter"></div>
-    <div class="letter-actions"><a class="btn navy" href="Leonardo_Pablo_Cover_Letter.pdf" download data-i18n="cDl">Descargar carta (PDF, inglés)</a></div>
+    <div class="center"><a class="btn navy" href="Leonardo_Pablo_Cover_Letter.pdf" download data-i18n="lDl">Descargar carta (PDF, inglés)</a></div>
   </div>
 </section>
+</main>
 
 <section class="contact" id="contacto">
   <div class="wrap">
@@ -338,202 +533,324 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
 
 <script>
 (function(){
+'use strict';
 var GH='https://github.com/LeonardoPablo1992/', PG='https://leonardopablo1992.github.io/';
-var I={
-es:{},
-en:{nAbout:'About',nPath:'Career',nFlow:'Product flow',nWork:'Portfolio',nBook:'Interactive book',nCv:'Resume',nLetter:'Letter',
-hOver:'Professional portfolio',hPitch:'I turn real problems into products people use. I lead AI agents end to end: client discovery, value proposition, design, launch and adoption.',hCta1:'See portfolio',hCta2:'See resume',
-st1:'years in product management',st2:'industries: fitness, fintech, insurance, retail and education',st3:'personal projects published',st4:'languages: Spanish, English and Portuguese',
-aOver:'About me',aH:'Product, business and AI in one profile',
-aP1:'I am an economist with a Master’s in Big Data & Analytics. My path spans building a startup, leading products in the fintech and credit world, and now working in an environment where AI is the tool that boosts productivity and accelerates value creation.',
-aP2:'I lead the full product creation cycle for AI agents: client discovery and pain-point analysis, solution proposal and value engineering, definition of scope, use cases and roadmap, design and delivery, production launch and adoption tracking.',
+
+/* ---------- static UI strings (ES is read from the page) ---------- */
+var I={es:{},en:{
+nAbout:'Profile',nMap:'Capabilities',nPath:'Career',nFlow:'Method',nWork:'Portfolio',nBook:'Book',
+hOver:'Professional portfolio',hPitch:'I turn business problems into AI products that get used and pay for themselves. I lead agents end to end: client discovery, business case and ROI, design, launch and adoption.',hCta1:'See portfolio',hCta2:'How I measure ROI',
+st1:'years in product management',st2:'industries: fitness, fintech, insurance, retail and education',st3:'countries coordinated in one team: Mexico and Brazil',st4:'languages: Spanish, English and Portuguese',
+aOver:'Profile',aH:'Product, business and AI in one profile',aP:'Economist with a Master’s in Big Data. I speak the language of the leadership committee and of the development team.',
+aP1:'My path spans building a startup, leading products in the fintech and credit world, and now working in an environment where AI is the tool that boosts productivity and accelerates value creation.',
+aP2:'I lead the full product creation cycle for AI agents: client discovery and pain-point analysis, solution proposal and value engineering, definition of scope, use cases and roadmap, design and delivery, production launch and return measurement.',
 aP3:'I also build with my own hands: I prototype, create artifacts and test ideas with AI before they reach the backlog.',
 l1h:'What AI taught me',l1p:'What models can and cannot do, how to scope realistic use cases, balance performance with token costs and ROI, and govern data responsibly.',
 l2h:'What data taught me',l2p:'Define the right KPIs, understand user behavior and let evidence, not opinion, drive decisions.',
 l3h:'How I work',l3p:'Agile, with multicultural teams between Mexico and Brazil, and as the bridge between development and client leadership.',
-tOver:'Career',tH:'8+ years in product management',tP:'Pick a stage to see what I did and what I learned.',
-fOver:'Method',fH:'My product flow',fP:'Five steps, each with a deliverable. It is the same flow I use to present every project in the portfolio.',
-pOver:'Portfolio',pH:'Projects I have built',pP:'Each project, told through the product flow. All of them are published on my GitHub.',
-bOver:'My own course',bH:'Interactive book: AI Product Manager Course',bP:'A course I designed and built to turn a digital product manager into an AI product manager.',
-bTag:'Digital book · ES / PT',bTitle:'From digital product manager to AI product manager',bDesc:'It explains AI from a product perspective: models, quality, costs and risks, with the judgment to make sound decisions.',bOpen:'Open the book',bRepo:'See repository',
+mOver:'Capability map',mH:'Where I add value in an AI product’s lifecycle',mP:'Five stages across four layers. Pick a stage to see what I deliver and which business decision it enables.',
+tOver:'Career',tH:'8+ years in product management',tP:'Pick a stage to see the scope, the results and what I took away from each one.',
+fOver:'Method',fH:'From discovery to a prioritized list of opportunities',fP:'Five steps, each with a deliverable and a business question to answer before moving on.',
+mxH:'Impact × effort matrix',mxP:'Each dot is an opportunity found in discovery. Tap one to open its card.',sample:'Illustrative data',
+low:'low',high:'high',imp:'Impact',esf:'Effort',qtl:'Quick wins',qtlS:'Do first',qtr:'Strategic bets',qtrS:'Plan in phases',qbl:'Minor improvements',qblS:'If capacity allows',qbr:'Avoid',qbrS:'Do not prioritize now',
+rOver:'Return on investment',rH:'How I measure the ROI of an AI initiative',rP:'ROI is designed in discovery, not invented at the end. I go through four layers, in this order, and every number carries a confidence seal.',
+r1h:'Layer 0 · Type of gain',r2h:'Capture factor for freed-up hours',r2p:'A freed-up hour is not money until someone decides what happens to it.',r3h:'Data confidence seal',r3p:'Total cost includes the team, inference usage, licenses, client effort and ongoing support. Without a denominator there is no ROI, only gross savings.',
+cH:'ROI calculator',cP:'Change the assumptions and see how the 12-month return moves.',fs1:'Freed-up capacity',fs2:'Total cost (denominator)',
+iVol:'Requests per month',iMin:'Minutes per request',iRed:'Reduction with the agent (%)',iCh:'Cost per hour',iCap:'Capture factor',iSel:'Data seal',
+iTeam:'Team, per month',iInf:'Inference and tokens, per month',iLic:'Licenses and platform, per month',iCli:'Client effort and support, per month',iSet:'Initial investment (one-off)',iRamp:'Adoption ramp-up months',iCur:'Currency',
+pOver:'Portfolio',pH:'Projects I have built',pP:'First, the portfolio value map from a business perspective. Then each project told through the product flow.',vmH:'Portfolio value map',vmN:'The letters match the types of gain in layer 0 of the ROI method.',
+bOver:'My own course',bH:'Interactive book: AI Product Manager Course',bP:'A course I designed and built to turn a digital product manager into an AI product manager.',bTag:'Digital book · ES / PT',bTitle:'From digital product manager to AI product manager',bDesc:'It explains AI from a product perspective: models, quality, costs and risks, with the judgment to make sound decisions.',bOpen:'Open the book',bRepo:'See repository',
 sOver:'Skills',sH:'What I bring to every product',cvH:'Resume at a glance',cvExp:'Experience',cvEdu:'Education',cvLang:'Languages',
-cOver:'Cover letter',cH:'In my own words',cDl:'Download letter (PDF)',
-kOver:'Contact',kH:'Let’s talk about your next AI product',kP:'I am based in Mexico City and work remotely with teams in any country.',kMail:'Email me'}
-};
+lOver:'Cover letter',lH:'In my own words',lDl:'Download letter (PDF)',kOver:'Contact',kH:'Let’s talk about your next AI product',kP:'I am based in Mexico City and work remotely with teams in any country.',kMail:'Email me'}};
 
+/* ---------- content ---------- */
 var D={
 es:{
+ pillars:['Discovery y dolores del cliente','Caso de negocio y ROI','Agentes y multiagentes','Gobernanza de IA','Equipos México–Brasil'],
+ stages:[['Estrategia','¿Dónde jugar?'],['Discovery','¿Qué duele?'],['Diseño','¿Qué construir?'],['Entrega','¿Cómo lanzar?'],['Escala y valor','¿Cuánto vale?']],
+ layers:['Negocio','Producto','IA y datos','Gobierno'],
+ cells:[
+  ['Tesis de valor y alineación con dirección','Mapa de procesos, dolores y sponsors','Caso de negocio y supuestos de ROI','Plan de adopción y gestión del cambio','ROI medido, renovación y expansión de cuenta'],
+  ['Visión y roadmap de producto','Fichas as is / to be por dolor','Casos de uso, alcance e historias en Gherkin','Backlog, Scrum y Sprint Reviews ejecutivos','KPIs, tableros y mejora continua'],
+  ['Selección de modelos y costo por tarea','Disponibilidad y acceso a los datos','Arquitectura de agentes y multiagentes','QA conversacional y evaluación','Costo de tokens y desempeño en producción'],
+  ['Riesgos y política de uso de IA','Partes interesadas y responsables de datos','Privacidad desde el diseño (LFPDPPP)','Aviso de privacidad y validación legal','Monitoreo, auditoría y responsable que firma']],
+ stageOut:[
+  ['Entrego','Tesis de valor, mapa de iniciativas y criterio de priorización.'],['Decisión que habilita','En qué áreas y procesos vale la pena invertir en IA.'],
+  ['Entrego','Organigrama, puntos focales, fichas de procesos y dolores validadas.'],['Decisión que habilita','Qué problemas son reales, medibles y de alto impacto.'],
+  ['Entrego','Caso de negocio, alcance, casos de uso, roadmap y arquitectura.'],['Decisión que habilita','Qué se construye primero y con qué retorno esperado.'],
+  ['Entrego','Producto en producción, QA, cumplimiento y plan de adopción.'],['Decisión que habilita','Si el producto está listo para escalar a más usuarios.'],
+  ['Entrego','ROI medido contra lo proyectado, tableros y nuevas oportunidades.'],['Decisión que habilita','Renovar, expandir la cuenta o corregir la hipótesis.']],
  tl:[
   {y:'2026 – hoy',t:'AI Product Manager',o:'Distrito',sum:'Lidero la estrategia, el discovery y la entrega de agentes de IA para clientes enterprise del sector educativo, con equipos entre México y Brasil.',
-   pts:['Discovery con áreas académicas, de TI y de operaciones para mapear procesos y dolores, y convertirlos en una propuesta de ingeniería de valor.','Diseño de producto desde el problema: visión, alcance, roadmap y un ecosistema multiagente con un portafolio amplio de casos de uso cruzados.','Llevé un agente conversacional integrado al LMS del cliente de piloto a producción y lo evolucioné de reactivo a proactivo.','Gobernanza de IA y cumplimiento de privacidad de datos (LFPDPPP).','Backlog en Jira, ceremonias Scrum, QA conversacional y Sprint Reviews ejecutivos.'],
+   pts:['Lideré el discovery con áreas académicas, de TI y de operaciones para mapear procesos y dolores, y convertirlos en una propuesta de ingeniería de valor.','Diseñé productos desde el problema: visión, alcance, roadmap y un ecosistema multiagente con un portafolio amplio de casos de uso cruzados.','Llevé un agente conversacional integrado al LMS del cliente de piloto a producción y lo evolucioné de reactivo a proactivo.','Aseguré la gobernanza de IA y el cumplimiento de privacidad de datos (LFPDPPP).','Gestioné backlog en Jira, ceremonias Scrum, QA conversacional y Sprint Reviews ejecutivos.'],
+   scope:'Estrategia de cuenta, discovery, diseño de producto, delivery y medición de retorno.',learn:'El ROI se diseña desde el discovery, y la IA solo crea valor cuando alguien decide qué hacer con el tiempo que libera.',
    tags:['Agentes de IA','Discovery','Ingeniería de valor','Multiagente','Gobernanza']},
   {y:'2021 – 2025',t:'Product Manager',o:'Consultora tecnológica global',sum:'Product Lead en tres iniciativas digitales para clientes globales de tecnología, seguros y retail.',
-   pts:['Plataforma de emisión de tarjetas virtuales para financiamiento en retail, con certificaciones de redes de pago.','Modelos predictivos de comportamiento de clientes para seguros.','Plataformas de inteligencia de pagos para servicios financieros.','Flujos de decisión de crédito: underwriting, scoring de riesgo y reglas de elegibilidad.','Rediseño de embudos de préstamo para reducir abandono y mejorar conversión.'],
+   pts:['Lideré una plataforma de emisión de tarjetas virtuales para financiamiento en retail, con certificaciones de redes de pago.','Diseñé modelos predictivos de comportamiento de clientes para seguros.','Gestioné plataformas de inteligencia de pagos para servicios financieros.','Diseñé flujos de decisión de crédito: underwriting, scoring de riesgo y reglas de elegibilidad.','Rediseñé embudos de préstamo para reducir abandono y mejorar conversión.'],
+   scope:'Producto de punta a punta, evaluación financiera (TIR, VPN) y coordinación con legal, riesgo y cumplimiento.',learn:'En productos regulados, el cumplimiento y la experiencia de usuario se diseñan juntos, no en serie.',
    tags:['Fintech','Crédito','Agile / Scrum','KPIs','TIR / VPN']},
   {y:'2019 – 2023',t:'Co-Founder & Product Lead',o:'Comepro Consultores',sum:'Cofundé y lideré una firma de productos financieros y consultoría para pymes.',
-   pts:['Visión y roadmap de producto de crédito pyme: propuesta de valor, precios y métricas de éxito.','Lancé y escalé una plataforma de corretaje de crédito que conecta pymes con el ecosistema fintech.','Iniciativas de product-market fit: segmentación, expansión de canales y monetización.','Gobierno financiero, control interno y gestión de riesgo.'],
+   pts:['Definí la visión y el roadmap del producto de crédito pyme: propuesta de valor, precios y métricas de éxito.','Lancé y escalé una plataforma de corretaje de crédito que conecta pymes con el ecosistema fintech.','Ejecuté iniciativas de product-market fit: segmentación, expansión de canales y monetización.','Implementé gobierno financiero, control interno y gestión de riesgo.'],
+   scope:'Dueño del producto y del negocio: P&L, alianzas, operación y crecimiento.',learn:'Ser dueño de un producto cuando cada decisión tiene un costo directo.',
    tags:['Startup','Crédito pyme','Product-market fit','Alianzas']},
   {y:'2016 – 2018',t:'Product Manager',o:'Cadena de clubes deportivos',sum:'Diseño e implementación de nuevos productos deportivos, de la idea a la validación en sucursal.',
-   pts:['Innovación comercial con análisis de mercado, benchmarking y segmentación.','Coordinación de marketing, operaciones, TI y ventas para cada lanzamiento.','Modelos de lealtad y retención que aumentaron la recompra y la satisfacción.','Reportes de impacto con métricas de adopción, conversión y rentabilidad.'],
-   tags:['Experiencia de usuario','Retención','Lanzamientos']}
- ],
- flow:[
-  ['Contexto','Entender el área y cómo se organiza','Mapa del área'],
-  ['Usuarios','Quién decide, quién opera y quién usa','Puntos focales'],
-  ['Discovery','Entrevistas y observación del proceso actual','Hallazgos'],
-  ['Dolor y propuesta','Cómo funciona hoy y cómo debería funcionar','Ficha as is / to be'],
-  ['Entrega e impacto','Construir, lanzar y medir el valor','Producto en uso']
- ],
- sl:['Contexto','Usuarios','Discovery','Dolor → propuesta','Entrega e impacto'],
- asis:'Hoy',tobe:'Propuesto',live:'Ver en vivo',repo:'Repositorio',
+   pts:['Impulsé innovación comercial con análisis de mercado, benchmarking y segmentación.','Coordiné marketing, operaciones, TI y ventas para cada lanzamiento.','Diseñé modelos de lealtad y retención que aumentaron la recompra y la satisfacción.','Elaboré reportes de impacto con métricas de adopción, conversión y rentabilidad.'],
+   scope:'Ciclo completo de nuevos productos y servicios en sucursales.',learn:'El usuario final valida el producto en la operación, no en la presentación.',
+   tags:['Experiencia de usuario','Retención','Lanzamientos']}],
+ flow:[['Contexto','Entender el área y cómo se organiza','¿Dónde está el valor?','Mapa del área'],['Puntos focales','Quién decide, quién opera y quién usa','¿Quién firma el resultado?','Lista de contactos'],['Discovery','Entrevistas y observación del proceso actual','¿Qué se traba y cuánto cuesta?','Hallazgos'],['Procesos y dolores','Cada dolor con un número y una evidencia','¿Cómo funciona hoy y cómo debería?','Ficha as is / to be'],['ROI y matriz','Esfuerzo, valor y prioridad','¿Qué hacemos primero?','Matriz priorizada']],
+ opps:[
+  {t:'Asistente para dudas frecuentes',a:'El equipo responde las mismas preguntas por correo y teléfono.',b:'Un agente responde las dudas frecuentes y canaliza el resto.',imp:4.2,esf:2.0},
+  {t:'Revisión documental automática',a:'Los analistas revisan cada documento enviado, uno por uno.',b:'Revisión automática, con revisión humana solo de excepciones.',imp:4.0,esf:2.4},
+  {t:'Tablero de encuestas en tiempo real',a:'Encuestas consolidadas a mano al final del periodo.',b:'Tablero actualizado en cada ronda de encuestas.',imp:3.4,esf:1.4},
+  {t:'Pronóstico de demanda',a:'La oferta se define con el histórico del año anterior.',b:'Pronóstico de demanda por programa y sede.',imp:4.5,esf:4.0},
+  {t:'Optimizador de horarios',a:'Cada cambio obliga a rehacer los horarios a mano.',b:'Optimizador integrado al sistema operativo.',imp:2.4,esf:4.1},
+  {t:'Calendario único',a:'Cada sede publica su propio archivo.',b:'Un calendario único, publicado en una sola fuente.',imp:1.5,esf:1.1},
+  {t:'Prefiltro de candidaturas',a:'Cada candidatura se revisa manualmente.',b:'Prefiltro automático según los requisitos.',imp:2.1,esf:2.0}],
+ qs:['Ganancia rápida','Apuesta estratégica','Mejora puntual','Evitar'],asis:'Hoy',tobe:'Propuesto',
+ layersR:[['Capa 0','Tipo de ganancia','¿Qué naturaleza de valor genera la iniciativa?'],['Capa 1','Métrica de operación','¿Cómo aparece ese valor en el área, en su propio idioma?'],['Capa 2','Aislamiento','¿Cuánto del resultado se puede atribuir al agente?'],['Capa 3','Consolidación','¿Cuánto vale en dinero y cuándo se paga?']],
+ types:[['A','Ingreso incremental','Más contratos, más propuestas a tiempo'],['B','Costo directo evitado','Menos outsourcing, licencias, retrabajo'],['C','Capacidad liberada','Horas de especialistas y analistas'],['D','Riesgo o pérdida evitada','Errores, multas, pagos indebidos'],['E','Ciclo o experiencia','Tiempo de ciclo, NPS, quejas'],['F','Opción estratégica','Aprendizaje, base reutilizable (no se monetiza)']],
+ cap:[['A1','Reducción o no reposición de personal',1],['A2','Absorber crecimiento sin contratar',.8],['A3','Reasignar a trabajo de mayor valor',.4],['A4','Alivio de carga sin efecto financiero',0]],
+ seals:[['m','Medido','Log del agente o medición controlada','0%'],['e','Estimado','Modelo con supuesto escrito y muestra','−25%'],['d','Declarado','Percepción del área: no entra al consolidado','Excluido']],
+ k:{hrs:'Horas liberadas',hrsS:'por mes',net:'Beneficio neto',netS:'por mes, ya con factor y sello',roi:'ROI 12 meses',roiS:'sobre el costo total',pay:'Payback',payS:'mes en que se recupera',payN:'más de 12 meses',mo:'mes'},
+ fx:function(v){return v.vol+' atenciones × '+v.red+'% × '+v.min+' min = <strong>'+v.hrs+' h/mes</strong> · × '+v.ch+' por hora × factor '+v.f+' × (1 − '+v.d+') = <strong>'+v.net+' por mes</strong>'},
+ lg:['Beneficio acumulado','Costo acumulado'],mlab:'M',
+ dg:{dec:'Con sello <strong>Declarado</strong> el resultado es potencial: no entra al consolidado hasta medir la línea base.',a4:'Con factor <strong>A4</strong> la hora liberada vale cero por definición. Es correcto cuando nadie deja de ser contratado ni cambia de actividad.',neg:'El ROI a 12 meses es negativo: revisa la rampa de adopción, el factor de captura o el costo del equipo antes de comprometer el número.',ok:'El número es defendible: tiene costo total, factor acordado y un sello que permite consolidarlo.',noc:'Sin costo informado no existe ROI, solo ahorro bruto.'},
+ vmCols:['Proyecto','Problema de negocio','Usuario','Propuesta de valor','Tipo de ganancia','Métrica norte'],
  proj:[
-  {k:'book',n:'Libro interactivo',t:'Libro interactivo del curso AI Product Manager',kind:'Producto educativo · PWA',
+  {n:'Libro interactivo',t:'Libro interactivo del curso AI Product Manager',kind:'Producto educativo · PWA',
    d:'Libro digital de seis capítulos, en español y portugués, que se instala como app en el celular, guarda el avance y tiene audiolibro.',
-   s:['Formación de product managers que necesitan liderar productos de IA en sus empresas.','Product managers de productos digitales que quieren dar el salto a IA, y equipos que forman talento.','Detecté que los cursos de IA se enfocan en ingeniería y dejan fuera las decisiones de producto: calidad, costo por tarea y riesgo.',['Contenido técnico disperso, sin visión de producto ni práctica guiada.','Un libro con definiciones, casos del día a día, preguntas, ejercicios y un capstone, con avance guardado.'],'App instalable que funciona sin conexión, con notas, ejercicios y audiolibro generado con ElevenLabs y GitHub Actions.'],
+   prob:'Los cursos de IA forman ingenieros y dejan fuera las decisiones de producto.',user:'Product managers digitales que quieren liderar productos de IA.',val:'Visión de producto sobre modelos, calidad, costos y riesgos, con práctica guiada.',g:['E','F'],north:'Secciones completadas por lector',
+   canvas:[['Canal','Web instalable, sin tienda de apps'],['Diferenciador','Casos del día a día de un PM y capstone'],['Costo de operación','Hosting gratuito y audio por sección'],['Riesgo','Contenido que envejece rápido; versión 1.2 vigente']],
+   s:['Formación de product managers que necesitan liderar productos de IA en sus empresas.','Product managers de productos digitales que quieren dar el salto a IA, y equipos que forman talento.','Detecté que los cursos de IA se enfocan en ingeniería y dejan fuera calidad, costo por tarea y riesgo.',['Contenido técnico disperso, sin visión de producto ni práctica guiada.','Un libro con definiciones, casos, preguntas, ejercicios y capstone, con avance guardado.'],'App instalable que funciona sin conexión, con notas, ejercicios y audiolibro generado con ElevenLabs y GitHub Actions.'],
    l:[[PG+'interactivobool-caipm/','live'],[GH+'interactivobool-caipm','repo']]},
-  {k:'pos',n:'Caso POS México',t:'Estrategia de entrada a México para una plataforma POS',kind:'Caso de estrategia de producto',
+  {n:'Caso POS México',t:'Estrategia de entrada a México para una plataforma POS',kind:'Caso de estrategia de producto',
    d:'Investigación de mercado, panorama competitivo, propuesta de valor y plan a seis meses para lanzar un punto de venta ficticio en México, con demo funcional.',
-   s:['Mercado POS mexicano con alta informalidad y microempresas que casi no usan tecnología de gestión.','Micronegocios que necesitan vender, cobrar y cumplir con el SAT desde el celular.','Benchmark competitivo, fuentes públicas (INEGI, Secretaría de Economía) y matriz comparativa.',['Competir por funcionalidades contra jugadores de pagos ya establecidos.','Ser el camino más simple para vender, cobrar y timbrar un CFDI 4.0 desde el primer día.'],'Presentación interactiva de 25 slides, roadmap, benchmark y demo del producto construida con Claude Code.'],
+   prob:'Microempresas que casi no usan tecnología de gestión en un mercado POS que crece a doble dígito.',user:'Micronegocios que necesitan vender, cobrar y facturar desde el celular.',val:'El camino más simple para vender, cobrar y timbrar un CFDI 4.0 desde el primer día.',g:['A','E'],north:'Negocios activos que facturan cada mes',
+   canvas:[['Canal','Celular primero, onboarding sin hardware'],['Diferenciador','Cumplimiento fiscal integrado'],['Competencia','Jugadores de pagos ya establecidos'],['Riesgo','Alta informalidad y baja adopción digital']],
+   s:['Mercado POS mexicano con alta informalidad y microempresas con baja digitalización.','Dueños de micronegocios que venden, cobran y cumplen con el SAT.','Benchmark competitivo, fuentes públicas oficiales y matriz comparativa.',['Competir por funcionalidades contra jugadores de pagos establecidos.','Ser el camino más simple para vender, cobrar y facturar desde el primer día.'],'Presentación interactiva de 25 slides, roadmap, benchmark y demo del producto construida con Claude Code.'],
    l:[[PG+'kiosko-mexico-caso/','live'],[GH+'kiosko-mexico-caso','repo']]},
-  {k:'snake',n:'Snake',t:'Snake: juego retro como app',kind:'Experimento de vibe coding · PWA',
+  {n:'Snake',t:'Snake: juego retro como app',kind:'Experimento de vibe coding · PWA',
    d:'Juego estilo celular de los 2000 con 10 niveles, controles tipo cruceta y modo sin conexión.',
-   s:['Prototipado rápido con IA para validar qué tan lejos llega el vibe coding con revisión.','Cualquier persona con un celular, sin descargar nada de una tienda de apps.','Probé el ciclo completo: idea, prototipo, pruebas en celular, instalación y actualización de versiones.',['Una idea que normalmente tomaría días de desarrollo.','Una app instalable en horas, con caché para jugar sin internet.'],'Juego publicado en GitHub Pages, instalable en iPhone y Android, con 10 niveles.'],
-   l:[[PG+'snake/','live'],[GH+'snake','repo']]}
- ],
+   prob:'Validar cuánto acelera la IA el ciclo de idea a producto publicado.',user:'Cualquier persona con un celular, sin descargar nada.',val:'App instalable construida en horas, no en días.',g:['F'],north:'Tiempo de idea a versión publicada',
+   canvas:[['Canal','GitHub Pages, instalable en iPhone y Android'],['Aprendizaje','Vibe coding con revisión y control de versiones'],['Costo de operación','Cero: sitio estático con caché'],['Reutilizable','Patrón de PWA para otros prototipos']],
+   s:['Prototipado rápido con IA para medir hasta dónde llega el vibe coding con revisión.','Cualquier persona con un celular, sin pasar por una tienda de apps.','Probé el ciclo completo: idea, prototipo, pruebas en celular, instalación y actualizaciones.',['Una idea que normalmente tomaría días de desarrollo.','Una app instalable en horas, con caché para jugar sin internet.'],'Juego publicado, instalable en iPhone y Android, con 10 niveles.'],
+   l:[[PG+'snake/','live'],[GH+'snake','repo']]}],
+ sl:['Contexto','Usuarios','Discovery','Dolor → propuesta','Entrega e impacto'],
+ lbl:{live:'Ver en vivo',repo:'Repositorio'},
  book:{feats:['6 capítulos, introducción y apéndices','Ejercicios, notas y avance guardado','Se instala como app y funciona sin conexión','Audiolibro por sección'],
-  ch:[['I','Introducción','Vocabulario base: cada concepto con definición, mecanismo técnico y un caso del día a día de un product manager.'],
-   ['1','Fundamentos de IA y modelos para product managers','Cómo funcionan los modelos y qué significa eso para las decisiones de producto.'],
-   ['2','Prompt engineering, selección de modelos y vibe coding con revisión','Cómo elegir un modelo, escribir buenos prompts y prototipar con IA sin perder control de calidad.'],
-   ['3','Arquitectura, infraestructura y nubes para productos de IA','Las piezas técnicas que un PM debe entender para conversar con ingeniería.'],
-   ['4','Producto de IA: tipos, evaluación, descubrimiento, experiencia y operación','Cómo descubrir, evaluar y operar productos de IA en producción.'],
-   ['5','Business case, gobierno, estrategia y liderazgo','ROI, costos, riesgos, gobierno de datos y cómo liderar la transformación.'],
-   ['6','Capstone: AI Product Dossier','Un proyecto final que integra todo el curso en un dossier de producto de IA.']]},
- skills:[['Inteligencia artificial',['Diseño y ciclo de vida de agentes','Selección y evaluación de LLMs','Costo y uso de tokens','ROI y business case de IA','Prompt engineering','IA conversacional y QA','Agentes de voz','Integraciones (MCP, Zapier)']],
-  ['Transformación con IA',['Transformación cognitiva','Gobernanza y privacidad de datos','Discovery de casos de uso','Ingeniería de valor','Vibe coding y prototipado','Creación de artefactos con IA','Automatización de flujos']],
-  ['Producto y datos',['Discovery y dolores del cliente','Estrategia y roadmap','Agile / Scrum','Historias de usuario (Gherkin)','Go-to-market','KPIs y analítica de producto','Modelado financiero (TIR, VPN)']],
-  ['Herramientas',['Claude','Claude Code','Cursor','Antigravity','Visual Studio Code','ElevenLabs','Jira','Confluence','Miro','Power BI','Tableau','SQL','Python']]],
+  ch:[['I','Introducción','Vocabulario base: cada concepto con definición, mecanismo técnico y un caso del día a día de un product manager.'],['1','Fundamentos de IA y modelos para product managers','Cómo funcionan los modelos y qué significa eso para las decisiones de producto.'],['2','Prompt engineering, selección de modelos y vibe coding con revisión','Cómo elegir un modelo, escribir buenos prompts y prototipar con IA sin perder control de calidad.'],['3','Arquitectura, infraestructura y nubes para productos de IA','Las piezas técnicas que un PM debe entender para conversar con ingeniería.'],['4','Producto de IA: tipos, evaluación, descubrimiento, experiencia y operación','Cómo descubrir, evaluar y operar productos de IA en producción.'],['5','Business case, gobierno, estrategia y liderazgo','ROI, costos, riesgos, gobierno de datos y cómo liderar la transformación.'],['6','Capstone: AI Product Dossier','Un proyecto final que integra todo el curso en un dossier de producto de IA.']]},
+ skills:[['Inteligencia artificial',['Diseño y ciclo de vida de agentes','Selección y evaluación de LLMs','Costo y uso de tokens','ROI y business case de IA','Prompt engineering','IA conversacional y QA','Agentes de voz','Integraciones (MCP, Zapier)']],['Transformación con IA',['Transformación cognitiva','Gobernanza y privacidad de datos','Discovery de casos de uso','Ingeniería de valor','Vibe coding y prototipado','Creación de artefactos con IA','Automatización de flujos']],['Producto y negocio',['Discovery y dolores del cliente','Estrategia y roadmap','Agile / Scrum','Historias de usuario (Gherkin)','Go-to-market','KPIs y analítica de producto','Modelado financiero (TIR, VPN)']],['Herramientas',['Claude','Claude Code','Cursor','Antigravity','Visual Studio Code','ElevenLabs','Jira','Confluence','Miro','Power BI','Tableau','SQL','Python']]],
  exp:[['AI Product Manager · Distrito','2026 – hoy'],['Product Manager · Consultora tecnológica global','2021 – 2025'],['Co-Founder & Product Lead · Comepro Consultores','2019 – 2023'],['Product Manager · Cadena de clubes deportivos','2016 – 2018']],
  edu:[['Maestría en Big Data & Analytics','2022 – 2023'],['Licenciatura en Economía','2013 – 2019'],['Diplomado en Finanzas Corporativas','2019 – 2020']],
  langs:[['Español','Nativo'],['Inglés','C1'],['Portugués','B1, en curso']],
+ tlL:['Alcance','Lo que me llevé'],
  letter:['Estimado equipo de selección:','Les escribo para expresar mi interés en unirme a su equipo. Soy un AI Product Manager que disfruta el momento en que el problema real de un cliente se convierte en un producto que la gente usa, y creo que mi experiencia liderando agentes de IA desde el discovery hasta producción puede aportar valor a su equipo.','En los últimos años he construido productos de punta a punta, y el camino que me trajo aquí no ha sido lineal. Cofundé una startup que diseñaba soluciones de crédito para pequeñas y medianas empresas, donde aprendí lo que significa ser dueño de un producto cuando cada decisión tiene un costo directo. Después lideré productos fintech y de crédito para clientes globales, trabajando con redes de pago y bancos en plataformas donde cumplimiento, riesgo y experiencia de usuario debían convivir. Hoy trabajo en un ambiente donde la IA es la herramienta que mejora la productividad y acelera la creación de valor.','En mi rol actual en Distrito lidero el ciclo completo de creación de agentes de IA para clientes enterprise. Empieza con el discovery: sentarme con equipos académicos, de tecnología y de operaciones para entender sus procesos y los dolores que de verdad los frenan. A partir de ahí construyo la propuesta de valor, defino el alcance y los casos de uso, y diseño el producto con el equipo de desarrollo, coordinando personas entre México y Brasil. He llevado un agente conversacional de piloto a producción, lo evolucioné de reactivo a proactivo y gestioné un ecosistema multiagente con un portafolio amplio de casos de uso interconectados, siempre con gobernanza y privacidad de datos al centro.','Este trabajo me enseñó dos cosas que hoy llevo a cada producto. De la IA aprendí a ser honesto sobre lo que los modelos pueden y no pueden hacer, a definir casos de uso realistas y a equilibrar desempeño con costo de tokens y ROI. Del análisis de datos aprendí a definir los KPIs correctos, leer el comportamiento del usuario y dejar que la evidencia, no la opinión, guíe las decisiones. También construyo con mis propias manos: uso herramientas como Claude Code y Cursor para prototipar, crear artefactos y probar ideas antes de que lleguen al backlog.','Lo que me entusiasma de esta oportunidad es aportar mi combinación de experiencia en producto, negocio e IA a nuevos retos, y aprender de un equipo que está construyendo el futuro de este campo.','Gracias por su tiempo y consideración. Con gusto platicaría sobre cómo puedo contribuir.','Saludos cordiales,']
 },
 en:{
+ pillars:['Discovery and client pain points','Business case and ROI','Agents and multi-agent systems','AI governance','Mexico–Brazil teams'],
+ stages:[['Strategy','Where to play?'],['Discovery','What hurts?'],['Design','What to build?'],['Delivery','How to launch?'],['Scale and value','What is it worth?']],
+ layers:['Business','Product','AI and data','Governance'],
+ cells:[
+  ['Value thesis and leadership alignment','Map of processes, pain points and sponsors','Business case and ROI assumptions','Adoption plan and change management','Measured ROI, renewal and account expansion'],
+  ['Product vision and roadmap','As is / to be card per pain point','Use cases, scope and Gherkin stories','Backlog, Scrum and executive Sprint Reviews','KPIs, dashboards and continuous improvement'],
+  ['Model selection and cost per task','Data availability and access','Agent and multi-agent architecture','Conversational QA and evaluation','Token cost and performance in production'],
+  ['Risks and AI usage policy','Stakeholders and data owners','Privacy by design (LFPDPPP)','Privacy notice and legal sign-off','Monitoring, audit and an accountable signer']],
+ stageOut:[
+  ['I deliver','Value thesis, initiative map and prioritization criteria.'],['Decision it enables','Which areas and processes are worth investing in AI.'],
+  ['I deliver','Org chart, focal points, validated process and pain-point cards.'],['Decision it enables','Which problems are real, measurable and high-impact.'],
+  ['I deliver','Business case, scope, use cases, roadmap and architecture.'],['Decision it enables','What to build first and with what expected return.'],
+  ['I deliver','Product in production, QA, compliance and adoption plan.'],['Decision it enables','Whether the product is ready to scale to more users.'],
+  ['I deliver','Measured ROI vs. projection, dashboards and new opportunities.'],['Decision it enables','Renew, expand the account or correct the hypothesis.']],
  tl:[
   {y:'2026 – present',t:'AI Product Manager',o:'Distrito',sum:'I lead the strategy, discovery and delivery of AI agents for enterprise clients in the higher-education sector, with teams across Mexico and Brazil.',
-   pts:['Discovery with academic, IT and operations areas to map processes and pain points, turned into a value-engineering proposal.','Product design from the problem up: vision, scope, roadmap and a multi-agent ecosystem with a large portfolio of cross-functional use cases.','Took a conversational agent integrated with the client’s LMS from pilot to production and evolved it from reactive to proactive.','AI governance and data privacy compliance (Mexico’s LFPDPPP).','Jira backlog, Scrum ceremonies, conversational QA and executive Sprint Reviews.'],
+   pts:['Led discovery with academic, IT and operations areas to map processes and pain points, turned into a value-engineering proposal.','Designed products from the problem up: vision, scope, roadmap and a multi-agent ecosystem with a large portfolio of cross-functional use cases.','Took a conversational agent integrated with the client’s LMS from pilot to production and evolved it from reactive to proactive.','Ensured AI governance and data privacy compliance (Mexico’s LFPDPPP).','Managed the Jira backlog, Scrum ceremonies, conversational QA and executive Sprint Reviews.'],
+   scope:'Account strategy, discovery, product design, delivery and return measurement.',learn:'ROI is designed from discovery, and AI only creates value when someone decides what to do with the time it frees up.',
    tags:['AI agents','Discovery','Value engineering','Multi-agent','Governance']},
   {y:'2021 – 2025',t:'Product Manager',o:'Global technology consultancy',sum:'Product Lead across three digital initiatives for global clients in technology, insurance and retail.',
-   pts:['Virtual card issuance platform for retail financing, through payment-network certifications.','Predictive customer-behavior models for insurance.','Payment intelligence platforms for financial services.','Credit decisioning workflows: underwriting, risk scoring and eligibility rules.','Loan funnel redesign to reduce drop-off and improve conversion.'],
+   pts:['Led a virtual card issuance platform for retail financing, through payment-network certifications.','Designed predictive customer-behavior models for insurance.','Managed payment intelligence platforms for financial services.','Designed credit decisioning workflows: underwriting, risk scoring and eligibility rules.','Redesigned loan funnels to reduce drop-off and improve conversion.'],
+   scope:'End-to-end product, financial evaluation (IRR, NPV) and coordination with legal, risk and compliance.',learn:'In regulated products, compliance and user experience are designed together, not one after the other.',
    tags:['Fintech','Credit','Agile / Scrum','KPIs','IRR / NPV']},
   {y:'2019 – 2023',t:'Co-Founder & Product Lead',o:'Comepro Consultores',sum:'Co-founded and led a financial products and consulting firm for SMEs.',
-   pts:['SME credit product vision and roadmap: value proposition, pricing and success metrics.','Launched and scaled a credit brokerage platform connecting SMEs with the fintech ecosystem.','Product-market fit initiatives: segmentation, channel expansion and monetization.','Financial governance, internal control and risk management.'],
+   pts:['Defined the SME credit product vision and roadmap: value proposition, pricing and success metrics.','Launched and scaled a credit brokerage platform connecting SMEs with the fintech ecosystem.','Ran product-market fit initiatives: segmentation, channel expansion and monetization.','Put financial governance, internal control and risk management in place.'],
+   scope:'Owner of product and business: P&L, partnerships, operations and growth.',learn:'Owning a product when every decision has a direct cost.',
    tags:['Startup','SME credit','Product-market fit','Partnerships']},
   {y:'2016 – 2018',t:'Product Manager',o:'Sports club chain',sum:'Designed and launched new sports products, from concept to branch-level validation.',
-   pts:['Commercial innovation through market analysis, benchmarking and segmentation.','Coordinated marketing, operations, IT and sales for each launch.','Loyalty and retention models that increased repurchase and satisfaction.','Impact reports with adoption, conversion and profitability metrics.'],
-   tags:['User experience','Retention','Launches']}
- ],
- flow:[
-  ['Context','Understand the area and how it is organized','Area map'],
-  ['Users','Who decides, who operates and who uses it','Focal points'],
-  ['Discovery','Interviews and observation of the current process','Findings'],
-  ['Pain and proposal','How it works today and how it should work','As is / to be card'],
-  ['Delivery and impact','Build, launch and measure the value','Product in use']
- ],
- sl:['Context','Users','Discovery','Pain → proposal','Delivery and impact'],
- asis:'Today',tobe:'Proposed',live:'See it live',repo:'Repository',
+   pts:['Drove commercial innovation through market analysis, benchmarking and segmentation.','Coordinated marketing, operations, IT and sales for each launch.','Designed loyalty and retention models that increased repurchase and satisfaction.','Produced impact reports with adoption, conversion and profitability metrics.'],
+   scope:'Full cycle of new products and services across branches.',learn:'End users validate a product in operations, not in the presentation.',
+   tags:['User experience','Retention','Launches']}],
+ flow:[['Context','Understand the area and how it is organized','Where is the value?','Area map'],['Focal points','Who decides, who operates and who uses it','Who signs off the result?','Contact list'],['Discovery','Interviews and observation of the current process','What gets stuck, and what does it cost?','Findings'],['Processes and pain points','Every pain point with a number and evidence','How does it work today, and how should it?','As is / to be card'],['ROI and matrix','Effort, value and priority','What do we do first?','Prioritized matrix']],
+ opps:[
+  {t:'FAQ assistant',a:'The team answers the same questions by email and phone.',b:'An agent answers common questions and routes the rest.',imp:4.2,esf:2.0},
+  {t:'Automatic document review',a:'Analysts check every submitted document, one by one.',b:'Automatic review, with human review of exceptions only.',imp:4.0,esf:2.4},
+  {t:'Real-time survey dashboard',a:'Surveys consolidated by hand at the end of the period.',b:'Dashboard updated after each survey round.',imp:3.4,esf:1.4},
+  {t:'Demand forecast',a:'Supply is set from last year’s history.',b:'Demand forecast by program and site.',imp:4.5,esf:4.0},
+  {t:'Schedule optimizer',a:'Every change means rebuilding schedules by hand.',b:'Optimizer integrated with the operating system.',imp:2.4,esf:4.1},
+  {t:'Single calendar',a:'Each site publishes its own file.',b:'One calendar, published from a single source.',imp:1.5,esf:1.1},
+  {t:'Application pre-screening',a:'Every application is reviewed by hand.',b:'Automatic pre-screening against the requirements.',imp:2.1,esf:2.0}],
+ qs:['Quick win','Strategic bet','Minor improvement','Avoid'],asis:'Today',tobe:'Proposed',
+ layersR:[['Layer 0','Type of gain','What kind of value does the initiative create?'],['Layer 1','Operating metric','How does that value show up in the area, in its own language?'],['Layer 2','Isolation','How much of the result can be attributed to the agent?'],['Layer 3','Consolidation','What is it worth in money, and when does it pay back?']],
+ types:[['A','Incremental revenue','More contracts, more proposals on time'],['B','Direct cost avoided','Less outsourcing, licenses, rework'],['C','Freed-up capacity','Specialist and analyst hours'],['D','Risk or loss avoided','Errors, fines, wrongful payments'],['E','Cycle or experience','Cycle time, NPS, complaints'],['F','Strategic option','Learning, reusable foundation (not monetized)']],
+ cap:[['A1','Headcount reduction or no backfill',1],['A2','Absorb growth without hiring',.8],['A3','Reassign to higher-value work',.4],['A4','Workload relief with no financial effect',0]],
+ seals:[['m','Measured','Agent log or controlled measurement','0%'],['e','Estimated','Model with written assumption and sample','−25%'],['d','Declared','Area’s perception: not consolidated','Excluded']],
+ k:{hrs:'Hours freed',hrsS:'per month',net:'Net benefit',netS:'per month, after factor and seal',roi:'12-month ROI',roiS:'on total cost',pay:'Payback',payS:'month it is recovered',payN:'over 12 months',mo:'month'},
+ fx:function(v){return v.vol+' requests × '+v.red+'% × '+v.min+' min = <strong>'+v.hrs+' h/month</strong> · × '+v.ch+' per hour × factor '+v.f+' × (1 − '+v.d+') = <strong>'+v.net+' per month</strong>'},
+ lg:['Cumulative benefit','Cumulative cost'],mlab:'M',
+ dg:{dec:'With a <strong>Declared</strong> seal the result is potential only: it is not consolidated until the baseline is measured.',a4:'With factor <strong>A4</strong> a freed-up hour is worth zero by definition. That is right when no one stops being hired or changes activity.',neg:'The 12-month ROI is negative: review the adoption ramp, the capture factor or the team cost before committing to the number.',ok:'The number is defensible: it has total cost, an agreed factor and a seal that allows consolidation.',noc:'Without cost there is no ROI, only gross savings.'},
+ vmCols:['Project','Business problem','User','Value proposition','Type of gain','North-star metric'],
  proj:[
-  {k:'book',n:'Interactive book',t:'Interactive book for the AI Product Manager course',kind:'Educational product · PWA',
+  {n:'Interactive book',t:'Interactive book for the AI Product Manager course',kind:'Educational product · PWA',
    d:'A six-chapter digital book in Spanish and Portuguese that installs as a phone app, saves progress and includes an audiobook.',
-   s:['Training product managers who need to lead AI products in their companies.','Digital product managers moving into AI, and teams that develop talent.','I found that AI courses focus on engineering and leave out product decisions: quality, cost per task and risk.',['Scattered technical content, with no product view or guided practice.','A book with definitions, everyday cases, questions, exercises and a capstone, with saved progress.'],'Installable app that works offline, with notes, exercises and an audiobook generated with ElevenLabs and GitHub Actions.'],
+   prob:'AI courses train engineers and leave out product decisions.',user:'Digital product managers who want to lead AI products.',val:'A product view of models, quality, costs and risks, with guided practice.',g:['E','F'],north:'Sections completed per reader',
+   canvas:[['Channel','Installable web, no app store'],['Differentiator','Everyday PM cases and a capstone'],['Operating cost','Free hosting and per-section audio'],['Risk','Content ages fast; version 1.2 current']],
+   s:['Training product managers who need to lead AI products in their companies.','Digital product managers moving into AI, and teams that develop talent.','I found that AI courses focus on engineering and leave out quality, cost per task and risk.',['Scattered technical content, with no product view or guided practice.','A book with definitions, cases, questions, exercises and a capstone, with saved progress.'],'Installable app that works offline, with notes, exercises and an audiobook generated with ElevenLabs and GitHub Actions.'],
    l:[[PG+'interactivobool-caipm/','live'],[GH+'interactivobool-caipm','repo']]},
-  {k:'pos',n:'POS Mexico case',t:'Mexico market-entry strategy for a POS platform',kind:'Product strategy case',
+  {n:'POS Mexico case',t:'Mexico market-entry strategy for a POS platform',kind:'Product strategy case',
    d:'Market research, competitive landscape, value proposition and a six-month plan to launch a fictional point-of-sale product in Mexico, with a working demo.',
-   s:['A Mexican POS market with high informality and micro-businesses that barely use management technology.','Micro-businesses that need to sell, collect payments and comply with tax rules from their phone.','Competitive benchmark, public sources (INEGI, Ministry of Economy) and a comparison matrix.',['Competing on features against established payment players.','Being the simplest way to sell, collect and issue a CFDI 4.0 e-invoice from day one.'],'A 25-slide interactive presentation, roadmap, benchmark and a product demo built with Claude Code.'],
+   prob:'Micro-businesses barely use management technology in a POS market growing at double digits.',user:'Micro-businesses that need to sell, collect and invoice from their phone.',val:'The simplest way to sell, collect and issue a CFDI 4.0 e-invoice from day one.',g:['A','E'],north:'Active businesses invoicing every month',
+   canvas:[['Channel','Mobile first, no-hardware onboarding'],['Differentiator','Built-in tax compliance'],['Competition','Established payment players'],['Risk','High informality and low digital adoption']],
+   s:['A Mexican POS market with high informality and low digitization among micro-businesses.','Micro-business owners who sell, collect and comply with tax rules.','Competitive benchmark, official public sources and a comparison matrix.',['Competing on features against established payment players.','Being the simplest way to sell, collect and invoice from day one.'],'A 25-slide interactive presentation, roadmap, benchmark and a product demo built with Claude Code.'],
    l:[[PG+'kiosko-mexico-caso/','live'],[GH+'kiosko-mexico-caso','repo']]},
-  {k:'snake',n:'Snake',t:'Snake: a retro game as an app',kind:'Vibe coding experiment · PWA',
+  {n:'Snake',t:'Snake: a retro game as an app',kind:'Vibe coding experiment · PWA',
    d:'A 2000s phone-style game with 10 levels, D-pad controls and offline mode.',
-   s:['Rapid prototyping with AI to test how far reviewed vibe coding can go.','Anyone with a phone, without downloading anything from an app store.','I tested the full cycle: idea, prototype, phone testing, installation and version updates.',['An idea that would normally take days of development.','An installable app in hours, cached to play without internet.'],'A game published on GitHub Pages, installable on iPhone and Android, with 10 levels.'],
-   l:[[PG+'snake/','live'],[GH+'snake','repo']]}
- ],
+   prob:'Test how much AI speeds up the cycle from idea to published product.',user:'Anyone with a phone, without downloading anything.',val:'An installable app built in hours, not days.',g:['F'],north:'Time from idea to published version',
+   canvas:[['Channel','GitHub Pages, installable on iPhone and Android'],['Learning','Reviewed vibe coding and version control'],['Operating cost','Zero: static site with cache'],['Reusable','PWA pattern for other prototypes']],
+   s:['Rapid prototyping with AI to test how far reviewed vibe coding can go.','Anyone with a phone, without going through an app store.','I tested the full cycle: idea, prototype, phone testing, installation and updates.',['An idea that would normally take days of development.','An installable app in hours, cached to play without internet.'],'A published game, installable on iPhone and Android, with 10 levels.'],
+   l:[[PG+'snake/','live'],[GH+'snake','repo']]}],
+ sl:['Context','Users','Discovery','Pain → proposal','Delivery and impact'],
+ lbl:{live:'See it live',repo:'Repository'},
  book:{feats:['6 chapters, introduction and appendices','Exercises, notes and saved progress','Installs as an app and works offline','Audiobook per section'],
-  ch:[['I','Introduction','Core vocabulary: each concept with a definition, the technical mechanism and an everyday product manager case.'],
-   ['1','AI and model fundamentals for product managers','How models work and what that means for product decisions.'],
-   ['2','Prompt engineering, model selection and reviewed vibe coding','How to choose a model, write good prompts and prototype with AI without losing quality control.'],
-   ['3','Architecture, infrastructure and clouds for AI products','The technical pieces a PM needs to understand to work with engineering.'],
-   ['4','AI products: types, evaluation, discovery, experience and operations','How to discover, evaluate and run AI products in production.'],
-   ['5','Business case, governance, strategy and leadership','ROI, costs, risks, data governance and how to lead the transformation.'],
-   ['6','Capstone: AI Product Dossier','A final project that brings the whole course together in an AI product dossier.']]},
- skills:[['Artificial intelligence',['Agent design and lifecycle','LLM selection and evaluation','Token usage and cost','AI ROI and business case','Prompt engineering','Conversational AI and QA','Voice agents','Integrations (MCP, Zapier)']],
-  ['AI transformation',['Cognitive transformation','Data governance and privacy','Use-case discovery','Value engineering','Vibe coding and prototyping','AI artifact creation','Workflow automation']],
-  ['Product and data',['Discovery and client pain points','Strategy and roadmap','Agile / Scrum','User stories (Gherkin)','Go-to-market','KPIs and product analytics','Financial modeling (IRR, NPV)']],
-  ['Tools',['Claude','Claude Code','Cursor','Antigravity','Visual Studio Code','ElevenLabs','Jira','Confluence','Miro','Power BI','Tableau','SQL','Python']]],
+  ch:[['I','Introduction','Core vocabulary: each concept with a definition, the technical mechanism and an everyday product manager case.'],['1','AI and model fundamentals for product managers','How models work and what that means for product decisions.'],['2','Prompt engineering, model selection and reviewed vibe coding','How to choose a model, write good prompts and prototype with AI without losing quality control.'],['3','Architecture, infrastructure and clouds for AI products','The technical pieces a PM needs to understand to work with engineering.'],['4','AI products: types, evaluation, discovery, experience and operations','How to discover, evaluate and run AI products in production.'],['5','Business case, governance, strategy and leadership','ROI, costs, risks, data governance and how to lead the transformation.'],['6','Capstone: AI Product Dossier','A final project that brings the whole course together in an AI product dossier.']]},
+ skills:[['Artificial intelligence',['Agent design and lifecycle','LLM selection and evaluation','Token usage and cost','AI ROI and business case','Prompt engineering','Conversational AI and QA','Voice agents','Integrations (MCP, Zapier)']],['AI transformation',['Cognitive transformation','Data governance and privacy','Use-case discovery','Value engineering','Vibe coding and prototyping','AI artifact creation','Workflow automation']],['Product and business',['Discovery and client pain points','Strategy and roadmap','Agile / Scrum','User stories (Gherkin)','Go-to-market','KPIs and product analytics','Financial modeling (IRR, NPV)']],['Tools',['Claude','Claude Code','Cursor','Antigravity','Visual Studio Code','ElevenLabs','Jira','Confluence','Miro','Power BI','Tableau','SQL','Python']]],
  exp:[['AI Product Manager · Distrito','2026 – present'],['Product Manager · Global technology consultancy','2021 – 2025'],['Co-Founder & Product Lead · Comepro Consultores','2019 – 2023'],['Product Manager · Sports club chain','2016 – 2018']],
  edu:[['Master’s in Big Data & Analytics','2022 – 2023'],['Bachelor’s in Economics','2013 – 2019'],['Diploma in Corporate Finance','2019 – 2020']],
  langs:[['Spanish','Native'],['English','C1'],['Portuguese','B1, in progress']],
+ tlL:['Scope','What I took away'],
  letter:['Dear Hiring Team,','I am writing to express my interest in joining your team. I am an AI Product Manager who enjoys the moment when a client’s real problem turns into a product that people actually use, and I believe my experience leading AI agents from discovery to production can add value to your team.','Over the past years I have built products end to end, and the path that got me here has been anything but linear. I co-founded a startup that designed credit solutions for small and medium businesses, where I learned what it means to own a product when every decision has a direct cost. Later, I led fintech and credit products for global clients, working with card networks and banks on platforms where compliance, risk and user experience had to coexist. Today I work in an environment where AI is the tool that boosts productivity and accelerates value creation.','In my current role at Distrito, I lead the full creation cycle of AI agents for enterprise clients. It starts with discovery: sitting with academic, technology and operations teams to understand their processes and the pain points that really slow them down. From there I build the value proposal, define the scope and use cases, and design the product with the development team, coordinating people between Mexico and Brazil. I have taken a conversational agent from pilot to production, evolved it from reactive to proactive, and managed a multi-agent ecosystem with a large portfolio of interconnected use cases, always with data governance and privacy compliance at the core.','This work has taught me two things I now bring to every product. From AI, I learned to be honest about what models can and cannot do, to scope realistic use cases, and to balance performance with token costs and ROI. From data analytics, I learned to define the right KPIs, read user behavior and let evidence, not opinion, drive decisions. I also build with my own hands: I use tools like Claude Code and Cursor to prototype, create artifacts and test ideas before they reach the backlog.','What excites me about this opportunity is the chance to bring my mix of product, business and AI experience to new challenges, and to learn from a team that is building the future of this space.','Thank you for your time and consideration. I would be glad to talk about how I can contribute.','Best regards,']
 }};
-D.es.lbl={live:'Ver en vivo',demo:'Ver tablero demo',repo:'Repositorio'};
-D.en.lbl={live:'See it live',demo:'See demo dashboard',repo:'Repository'};
 
-var lang='es',tlSel=0,pSel=0;
+/* ---------- helpers ---------- */
+var lang='es',tlSel=0,pSel=0,stSel=1,oppSel=0;
 var $=function(id){return document.getElementById(id)};
-var el=function(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);return n}
 var nodes=[].slice.call(document.querySelectorAll('[data-i18n]'));
-nodes.forEach(function(n){I.es[n.getAttribute('data-i18n')]=n.textContent});
+nodes.forEach(function(n){var k=n.getAttribute('data-i18n');if(!(k in I.es))I.es[k]=n.textContent});
+function L(){return D[lang]}
+function arrowSvg(){var ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('width','18');s.setAttribute('height','18');s.setAttribute('viewBox','0 0 20 20');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('aria-hidden','true');var p=document.createElementNS(ns,'path');p.setAttribute('d','M3 10h14M12 5l5 5-5 5');s.appendChild(p);return s}
+function shiftBox(a,b){var sh=el('div','shift');var x=el('div');x.appendChild(el('small','',L().asis));x.appendChild(document.createTextNode(a));sh.appendChild(x);sh.appendChild(arrowSvg());var y=el('div','to');y.appendChild(el('small','',L().tobe));y.appendChild(document.createTextNode(b));sh.appendChild(y);return sh}
 
+/* ---------- capability map ---------- */
+function renderMap(){
+  var m=clear($('cmap')),d=L();
+  m.appendChild(el('div','corner',''));
+  d.stages.forEach(function(s,i){var b=el('button','stage');b.type='button';b.setAttribute('aria-pressed',String(i===stSel));b.appendChild(document.createTextNode(s[0]));b.appendChild(el('small','',s[1]));b.addEventListener('click',function(){stSel=i;renderMap()});m.appendChild(b)});
+  d.layers.forEach(function(ly,r){m.appendChild(el('div','layer',ly));d.cells[r].forEach(function(c,i){m.appendChild(el('div','cell'+(i===stSel?' hl':''),c))})});
+  var o=clear($('cmapOut'));var so=d.stageOut;[so[stSel*2],so[stSel*2+1]].forEach(function(p){o.appendChild(el('b','',p[0]));o.appendChild(el('p','',p[1]))});
+}
+/* ---------- timeline ---------- */
 function renderTL(){
-  var L=D[lang].tl,list=$('tlList');list.textContent='';
-  L.forEach(function(it,i){
-    var b=el('button','tl-item');b.type='button';b.setAttribute('aria-pressed',String(i===tlSel));
-    b.appendChild(el('span','tl-dot'));var d=el('div');d.appendChild(el('b','',it.t));d.appendChild(el('span','',it.y+' · '+it.o));b.appendChild(d);
-    b.addEventListener('click',function(){tlSel=i;renderTL()});list.appendChild(b);
-  });
-  var it=L[tlSel],det=$('tlDetail');det.textContent='';
+  var d=L(),list=clear($('tlList'));
+  d.tl.forEach(function(it,i){var b=el('button','tl-item');b.type='button';b.setAttribute('aria-pressed',String(i===tlSel));b.appendChild(el('span','tl-dot'));var x=el('div');x.appendChild(el('b','',it.t));x.appendChild(el('span','',it.y+' · '+it.o));b.appendChild(x);b.addEventListener('click',function(){tlSel=i;renderTL()});list.appendChild(b)});
+  var it=d.tl[tlSel],det=clear($('tlDetail'));
   det.appendChild(el('h3','',it.t));det.appendChild(el('p','meta',it.o+' · '+it.y));det.appendChild(el('p','sum',it.sum));
   var ul=el('ul');it.pts.forEach(function(p){ul.appendChild(el('li','',p))});det.appendChild(ul);
+  var g=el('div','tl-grid');[[d.tlL[0],it.scope],[d.tlL[1],it.learn]].forEach(function(p){var c=el('div');c.appendChild(el('h4','',p[0]));c.appendChild(el('p','',p[1]));g.appendChild(c)});det.appendChild(g);
   var tg=el('div','tags');it.tags.forEach(function(t){tg.appendChild(el('span','tag',t))});det.appendChild(tg);
 }
-function renderFlow(){
-  var f=$('flow');f.textContent='';
-  D[lang].flow.forEach(function(s,i){var li=el('li');li.appendChild(el('span','num',String(i+1)));li.appendChild(el('h3','',s[0]));li.appendChild(el('p','',s[1]));li.appendChild(el('span','out',s[2]));f.appendChild(li)});
+/* ---------- flow + matrix ---------- */
+function renderFlow(){var f=clear($('flow'));L().flow.forEach(function(s,i){var li=el('li');li.appendChild(el('span','num',String(i+1)));li.appendChild(el('h3','',s[0]));li.appendChild(el('p','',s[1]));li.appendChild(el('p','q',s[2]));li.appendChild(el('span','out',s[3]));f.appendChild(li)})}
+function quad(o){return L().qs[o.imp>=3?(o.esf<3?0:1):(o.esf<3?2:3)]}
+function num1(v){return v.toFixed(1).replace('.',lang==='es'?',':'.')}
+function renderMatrix(){
+  var plot=$('plot');[].slice.call(plot.querySelectorAll('.dot')).forEach(function(n){n.remove()});
+  L().opps.forEach(function(o,i){var b=el('button','dot'+(o.imp>=3&&o.esf<3?' qw':''),String(i+1));b.type='button';b.style.left=((o.esf-.5)/5*100)+'%';b.style.bottom=((o.imp-.5)/5*100)+'%';b.setAttribute('aria-pressed',String(i===oppSel));b.setAttribute('aria-label',(i+1)+'. '+o.t);b.addEventListener('click',function(){oppSel=i;renderMatrix()});plot.appendChild(b)});
+  var o=L().opps[oppSel],box=clear($('opp'));
+  box.appendChild(el('p','over',(lang==='es'?'Oportunidad ':'Opportunity ')+(oppSel+1)));box.appendChild(el('h3','',o.t));box.appendChild(shiftBox(o.a,o.b));
+  var ms=el('div','meters');[['imp',I[lang].imp||I.es.imp,o.imp],['',I[lang].esf||I.es.esf,o.esf]].forEach(function(m){var r=el('div','meter'+(m[0]?' imp':''));r.appendChild(el('span','',m[1]));var tr=el('div','track');var fi=el('div','fill');fi.style.width=(m[2]/5*100)+'%';tr.appendChild(fi);r.appendChild(tr);r.appendChild(el('output','',num1(m[2])));ms.appendChild(r)});box.appendChild(ms);
+  box.appendChild(el('span','quad',quad(o)));
+}
+/* ---------- ROI framework ---------- */
+function renderROIFrame(){
+  var d=L(),ly=clear($('layers'));d.layersR.forEach(function(x){var c=el('div','layer-c');c.appendChild(el('span','ln',x[0]));c.appendChild(el('h3','',x[1]));c.appendChild(el('p','',x[2]));ly.appendChild(c)});
+  var ty=clear($('types'));d.types.forEach(function(t){var r=el('div','type');r.appendChild(el('b','',t[0]));var s=el('span');s.appendChild(el('strong','',t[1]));s.appendChild(document.createTextNode(t[2]));r.appendChild(s);ty.appendChild(r)});
+  var ca=clear($('captura'));d.cap.forEach(function(c){var tr=el('tr');var a=el('td');var s=el('strong','',c[0]+' ');a.appendChild(s);a.appendChild(document.createTextNode(c[1]));tr.appendChild(a);tr.appendChild(el('td','',Math.round(c[2]*100)+'%'));ca.appendChild(tr)});
+  var se=clear($('sellos'));d.seals.forEach(function(s){var tr=el('tr');var a=el('td');a.appendChild(el('span','seal '+s[0],s[1]));var p=el('div','muted',s[2]);p.style.marginTop='4px';a.appendChild(p);tr.appendChild(a);tr.appendChild(el('td','',s[3]));se.appendChild(tr)});
+  var cap=$('cap'),cv=cap.value||'A2';clear(cap);d.cap.forEach(function(c){var o=el('option','',c[0]+' · '+c[1]+' ('+Math.round(c[2]*100)+'%)');o.value=c[0];cap.appendChild(o)});cap.value=cv;
+  var sel=$('sel'),sv=sel.value||'e';clear(sel);d.seals.forEach(function(s){var o=el('option','',s[1]+' ('+s[3]+')');o.value=s[0];sel.appendChild(o)});sel.value=sv;
+}
+function v(id){var x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0}
+function money(x,cur){try{return x.toLocaleString(lang==='es'?'es-MX':'en-US',{style:'currency',currency:cur,maximumFractionDigits:0})}catch(e){return cur+' '+Math.round(x)}}
+function short(x){var a=Math.abs(x);if(a>=1e6)return (x/1e6).toFixed(1)+'M';if(a>=1e3)return Math.round(x/1e3)+'k';return String(Math.round(x))}
+function calcROI(){
+  var d=L(),cur=$('cur').value,vol=v('vol'),mi=v('min'),red=Math.min(v('red'),100),ch=v('ch'),ramp=Math.max(1,v('ramp')||6);
+  var capId=$('cap').value,f=(d.cap.filter(function(c){return c[0]===capId})[0]||[0,0,1])[2];
+  var seal=$('sel').value,desc=seal==='m'?0:seal==='e'?.25:1;
+  var hrs=vol*(red/100)*(mi/60),bruto=hrs*ch*f,net=bruto*(1-(seal==='d'?0:desc));
+  var cm=v('cTeam')+v('cInf')+v('cLic')+v('cCli'),setup=v('cSet');
+  var acB=0,acC=0,pay=null,ser=[];
+  for(var t=1;t<=12;t++){var ado=1/(1+Math.exp(-(4.4/ramp)*(t-ramp/2)));acB+=net*ado;acC+=cm+(t===1?setup:0);if(pay===null&&acC>0&&acB>=acC)pay=t;ser.push([acB,acC])}
+  var roi=acC>0?(acB-acC)/acC:null;
+  var k=clear($('kpis'));
+  [[d.k.hrs,Math.round(hrs).toLocaleString(lang==='es'?'es-MX':'en-US'),d.k.hrsS],[d.k.net,money(net,cur),d.k.netS],[d.k.roi,roi===null?'—':Math.round(roi*100)+'%',d.k.roiS],[d.k.pay,pay?d.k.mo+' '+pay:d.k.payN,d.k.payS]].forEach(function(x,i){var c=el('div','kpi'+(i===2?' hi':''));c.appendChild(el('span','',x[0]));c.appendChild(el('b','',x[1]));c.appendChild(el('small','',x[2]));k.appendChild(c)});
+  var nf=function(x){return x.toLocaleString(lang==='es'?'es-MX':'en-US',{maximumFractionDigits:0})};
+  $('formula').innerHTML=d.fx({vol:nf(vol),red:nf(red),min:nf(mi),hrs:nf(hrs),ch:money(ch,cur),f:Math.round(f*100)+'%',d:seal==='d'?'100%':Math.round(desc*100)+'%',net:money(net,cur)});
+  drawChart(ser,pay,cur);
+  var dg=clear($('diag')),add=function(t,h){var a=el('div','alert '+t);a.innerHTML=h;dg.appendChild(a)};
+  if(cm+setup===0)add('bad',d.dg.noc);
+  if(seal==='d')add('warn',d.dg.dec);
+  if(capId==='A4')add('warn',d.dg.a4);
+  if(roi!==null&&roi<0)add('bad',d.dg.neg);
+  if(!dg.firstChild)add('ok',d.dg.ok);
+}
+function drawChart(ser,pay,cur){
+  var w=640,h=250,pl=52,pr=14,pt=14,pb=30,iw=w-pl-pr,ih=h-pt-pb;
+  var max=Math.max.apply(null,ser.map(function(s){return Math.max(s[0],s[1])}).concat([1]));
+  var X=function(i){return pl+iw*i/11},Y=function(val){return pt+ih-ih*val/max};
+  var g='';for(var i=0;i<=4;i++){var y=pt+ih-ih*i/4;g+='<line x1="'+pl+'" y1="'+y+'" x2="'+(w-pr)+'" y2="'+y+'" stroke="#e3e6ea"/><text x="'+(pl-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#8a919b">'+short(max*i/4)+'</text>'}
+  for(i=0;i<12;i++)g+='<text x="'+X(i)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#525a66">'+L().mlab+(i+1)+'</text>';
+  if(pay){var px=X(pay-1);g+='<line x1="'+px+'" y1="'+pt+'" x2="'+px+'" y2="'+(pt+ih)+'" stroke="#1b8a5a" stroke-dasharray="4 4"/><text x="'+(px+6)+'" y="'+(pt+12)+'" font-size="11" font-weight="700" fill="#1b8a5a">payback</text>'}
+  [[1,'#1f3a5f'],[0,'#e8731f']].forEach(function(s){var pts=ser.map(function(p,i){return X(i)+','+Y(p[s[0]])}).join(' ');if(s[0]===0)g+='<polygon points="'+pl+','+(pt+ih)+' '+pts+' '+X(11)+','+(pt+ih)+'" fill="#e8731f" opacity=".08"/>';g+='<polyline points="'+pts+'" fill="none" stroke="'+s[1]+'" stroke-width="2.5" stroke-linejoin="round"/>';ser.forEach(function(p,i){g+='<circle cx="'+X(i)+'" cy="'+Y(p[s[0]])+'" r="3" fill="'+s[1]+'"><title>'+L().mlab+(i+1)+': '+money(p[s[0]],cur)+'</title></circle>'})});
+  $('chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="ROI 12m" style="font-family:inherit">'+g+'</svg>';
+  var lg=clear($('legend'));[[L().lg[0],'#e8731f'],[L().lg[1],'#1f3a5f']].forEach(function(x){var s=el('span');var ic=el('i');ic.style.background=x[1];s.appendChild(ic);s.appendChild(document.createTextNode(x[0]));lg.appendChild(s)});
+}
+/* ---------- portfolio ---------- */
+function renderVMap(){
+  var d=L(),t=clear($('vmap')),th=el('thead'),tr=el('tr');d.vmCols.forEach(function(c){tr.appendChild(el('th','',c))});th.appendChild(tr);t.appendChild(th);
+  var tb=el('tbody');d.proj.forEach(function(p,i){var r=el('tr');var a=el('td');var bt=el('a','',p.n);bt.href='#portafolio';bt.style.color='inherit';bt.addEventListener('click',function(e){e.preventDefault();pSel=i;renderProj();$('ptabs').scrollIntoView({behavior:'smooth',block:'start'})});a.appendChild(bt);r.appendChild(a);
+    [p.prob,p.user,p.val].forEach(function(x){r.appendChild(el('td','',x))});var g=el('td');var gt=el('span','gt');p.g.forEach(function(x){var b=el('b','',x);b.title=(d.types.filter(function(y){return y[0]===x})[0]||['',''])[1];gt.appendChild(b)});g.appendChild(gt);r.appendChild(g);r.appendChild(el('td','',p.north));tb.appendChild(r)});t.appendChild(tb);
 }
 function renderProj(){
-  var P=D[lang].proj,tabs=$('ptabs');tabs.textContent='';
-  P.forEach(function(p,i){var b=el('button','ptab',p.n);b.type='button';b.setAttribute('aria-pressed',String(i===pSel));b.addEventListener('click',function(){pSel=i;renderProj()});tabs.appendChild(b)});
-  var p=P[pSel],box=$('proj');box.textContent='';
-  var left=el('div');left.appendChild(el('p','over',p.kind));left.appendChild(el('h3','',p.t));left.lastChild.style.marginTop='8px';
-  left.appendChild(el('p','desc',p.d));left.lastChild.style.marginTop='14px';
-  var lk=el('div','links2');p.l.forEach(function(x,j){var a=el('a','btn '+(j===0?'navy':'line'),D[lang].lbl[x[1]]);a.href=x[0];a.target='_blank';a.rel='noopener';lk.appendChild(a)});left.appendChild(lk);
-  var right=el('div','steps');
-  p.s.forEach(function(s,i){var st=el('div','step');st.appendChild(el('span','n',String(i+1)));var c=el('div');c.appendChild(el('h4','',D[lang].sl[i]));
-    if(Array.isArray(s)){var sh=el('div','shift');var a=el('div');a.appendChild(el('small','',D[lang].asis));a.appendChild(document.createTextNode(s[0]));sh.appendChild(a);
-      var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('width','18');svg.setAttribute('height','18');svg.setAttribute('viewBox','0 0 20 20');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('aria-hidden','true');var pa=document.createElementNS(ns,'path');pa.setAttribute('d','M3 10h14M12 5l5 5-5 5');svg.appendChild(pa);sh.appendChild(svg);
-      var b=el('div','to');b.appendChild(el('small','',D[lang].tobe));b.appendChild(document.createTextNode(s[1]));sh.appendChild(b);c.appendChild(sh)}
-    else c.appendChild(el('p','',s));
-    st.appendChild(c);right.appendChild(st)});
+  var d=L(),tabs=clear($('ptabs'));
+  d.proj.forEach(function(p,i){var b=el('button','ptab',p.n);b.type='button';b.setAttribute('aria-pressed',String(i===pSel));b.addEventListener('click',function(){pSel=i;renderProj()});tabs.appendChild(b)});
+  var p=d.proj[pSel],box=clear($('proj')),left=el('div');
+  left.appendChild(el('p','over',p.kind));left.appendChild(el('h3','',p.t));left.appendChild(el('p','desc',p.d));
+  var cv=el('div','canvas');p.canvas.forEach(function(c){var x=el('div');x.appendChild(el('h4','',c[0]));x.appendChild(document.createTextNode(c[1]));cv.appendChild(x)});left.appendChild(cv);
+  var lk=el('div','links2');p.l.forEach(function(x,j){var a=el('a','btn '+(j===0?'navy':'line'),d.lbl[x[1]]);a.href=x[0];a.target='_blank';a.rel='noopener';lk.appendChild(a)});left.appendChild(lk);
+  var right=el('div','steps');p.s.forEach(function(s,i){var st=el('div','step');st.appendChild(el('span','n',String(i+1)));var c=el('div');c.appendChild(el('h4','',d.sl[i]));if(Array.isArray(s))c.appendChild(shiftBox(s[0],s[1]));else c.appendChild(el('p','',s));st.appendChild(c);right.appendChild(st)});
   box.appendChild(left);box.appendChild(right);
 }
+/* ---------- rest ---------- */
 function renderBook(){
-  var B=D[lang].book,f=$('bFeats');f.textContent='';B.feats.forEach(function(x){f.appendChild(el('span','',x))});
-  var ul=$('chapters'),open=ul.querySelector('[data-open="true"]'),oi=open?+open.dataset.i:1;ul.textContent='';
-  B.ch.forEach(function(c,i){var li=el('li','ch');li.dataset.i=i;li.dataset.open=String(i===oi);var b=el('button');b.type='button';b.setAttribute('aria-expanded',String(i===oi));
-    b.appendChild(el('span','cn',c[0]));b.appendChild(el('span','',c[1]));var ch=el('span','chev','▾');b.appendChild(ch);
-    b.addEventListener('click',function(){var o=li.dataset.open==='true';li.dataset.open=String(!o);b.setAttribute('aria-expanded',String(!o))});
-    li.appendChild(b);li.appendChild(el('div','body',c[2]));ul.appendChild(li)});
+  var B=L().book,f=clear($('bFeats'));B.feats.forEach(function(x){f.appendChild(el('span','',x))});
+  var ul=$('chapters'),op=ul.querySelector('[data-open="true"]'),oi=op?+op.dataset.i:1;clear(ul);
+  B.ch.forEach(function(c,i){var li=el('li','ch');li.dataset.i=i;li.dataset.open=String(i===oi);var b=el('button');b.type='button';b.setAttribute('aria-expanded',String(i===oi));b.appendChild(el('span','cn',c[0]));b.appendChild(el('span','',c[1]));b.appendChild(el('span','chev','▾'));b.addEventListener('click',function(){var o=li.dataset.open==='true';li.dataset.open=String(!o);b.setAttribute('aria-expanded',String(!o))});li.appendChild(b);li.appendChild(el('div','body',c[2]));ul.appendChild(li)});
 }
-function renderSkills(){var s=$('skills');s.textContent='';s.style.gridTemplateColumns='';D[lang].skills.forEach(function(g){var c=el('div','card');c.appendChild(el('h3','',g[0]));var ch=el('div','chips');g[1].forEach(function(x){ch.appendChild(el('span','chip',x))});c.appendChild(ch);s.appendChild(c)})}
-function rows(id,arr){var b=$(id);b.textContent='';arr.forEach(function(r){var d=el('div','row');d.appendChild(el('span','',r[0]));d.appendChild(el('span','',r[1]));b.appendChild(d)})}
-function renderLetter(){var L=D[lang].letter,box=$('letter');box.textContent='';L.forEach(function(p){box.appendChild(el('p','',p))});box.appendChild(el('p','sig','Leonardo Pablo'))}
+function renderSkills(){var s=clear($('skills'));L().skills.forEach(function(g){var c=el('div','card');c.appendChild(el('h3','',g[0]));var ch=el('div','chips');g[1].forEach(function(x){ch.appendChild(el('span','chip',x))});c.appendChild(ch);s.appendChild(c)})}
+function rows(id,arr){var b=clear($(id));arr.forEach(function(r){var d=el('div','row');d.appendChild(el('span','',r[0]));d.appendChild(el('span','',r[1]));b.appendChild(d)})}
+function renderLetter(){var box=clear($('letter'));L().letter.forEach(function(p){box.appendChild(el('p','',p))});box.appendChild(el('p','sig','Leonardo Pablo'))}
+function renderPillars(){var p=clear($('pillars'));L().pillars.forEach(function(x){p.appendChild(el('span','',x))})}
 
 var lb=[].slice.call(document.querySelectorAll('.lang button'));
 function setLang(l,save){
   lang=D[l]?l:'es';document.documentElement.lang=lang;
-  nodes.forEach(function(n){var k=n.getAttribute('data-i18n');var v=I[lang][k];if(v!=null)n.textContent=v;else n.textContent=I.es[k]});
+  nodes.forEach(function(n){var k=n.getAttribute('data-i18n');var t=I[lang][k];n.textContent=t!=null?t:I.es[k]});
   lb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
-  renderTL();renderFlow();renderProj();renderBook();renderSkills();rows('cvExp',D[lang].exp);rows('cvEdu',D[lang].edu);rows('cvLangs',D[lang].langs);renderLetter();
+  renderPillars();renderMap();renderTL();renderFlow();renderMatrix();renderROIFrame();calcROI();renderVMap();renderProj();renderBook();renderSkills();
+  rows('cvExp',L().exp);rows('cvEdu',L().edu);rows('cvLangs',L().langs);renderLetter();
   if(save){try{localStorage.setItem('lp-lang',lang)}catch(e){}}
 }
 lb.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
+$('roiForm').addEventListener('input',calcROI);$('roiForm').addEventListener('change',calcROI);
 var saved=null;try{saved=localStorage.getItem('lp-lang')}catch(e){}
 setLang(saved||'es',false);
 })();
