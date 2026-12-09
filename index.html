@@ -133,7 +133,25 @@ section.block:last-of-type{padding-bottom:72px}
 .g-bar.dim{opacity:.22}
 .g-bar.on{box-shadow:0 0 0 3px rgba(232,115,31,.35)}
 .g-axis{position:relative;height:20px;grid-column:2}
-.g-axis span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.g-axis{height:30px}
+.g-axis button{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;border:1px solid var(--line);background:var(--surface);border-radius:40px;padding:3px 8px;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.g-axis button:hover{border-color:var(--navy)}
+.g-axis button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ydet{margin-top:16px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:14px;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}}
+.ydet-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ydet-h h3{font-size:20px;color:var(--navy)}
+.ydet-h button{border:0;background:var(--bg);border-radius:40px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--fg-2);cursor:pointer}
+.yrole{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px}
+.yrole .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.yrole .hd b{font-size:17px;color:var(--fg)}
+.yrole .hd span{font-size:13px;color:var(--fg-3)}
+.yrole h4{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-d);margin:6px 0 4px}
+.yrole p{font-size:14px;color:#2b3038}
+.yrole ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.yrole li::marker{color:var(--accent)}
+.yrole.edu{grid-template-columns:1fr;background:var(--bg);border-color:var(--bg)}
+@media (max-width:640px){.yrole{grid-template-columns:1fr}}
 .g-head{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);border-radius:2px;pointer-events:none;transition:left .35s ease}
 .g-head::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 .ynote{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
@@ -430,6 +448,7 @@ footer{text-align:center;color:var(--fg-3);font-size:13px;padding:24px}
       </div>
       <div class="gantt-wrap"><div class="gantt" id="gantt"></div></div>
       <div class="ynote" id="ynote" aria-live="polite"></div>
+      <div id="ydet" aria-live="polite"></div>
     </div>
     <div class="tl2">
       <div class="card tl-detail" id="tlDetail" aria-live="polite"></div>
@@ -704,7 +723,7 @@ es:{
  edu:[['Maestría en Big Data & Analytics','2022 – 2023'],['Licenciatura en Economía','2013 – 2019'],['Diplomado en Finanzas Corporativas','2019 – 2020']],
  langs:[['Español','Nativo'],['Inglés','C1'],['Portugués','B1, en curso']],
  tlL:['Alcance','Lo que me llevé'],
- eduL:'Formación',edu2:[['Licenciatura en Economía',2013,2019.5],['Diplomado en Finanzas',2019.5,2021],['Maestría en Big Data',2022,2024]],in:'En',now:'hoy',
+ eduL:'Formación',desc:'Descripción',res:'Resultados',close:'Cerrar',edu2:[['Licenciatura en Economía',2013,2019.5],['Diplomado en Finanzas',2019.5,2021],['Maestría en Big Data',2022,2024]],in:'En',now:'hoy',
  dom:[['Gestión de producto',[0,1,2,3]],['Fintech y crédito',[1,2]],['Retail y consumo',[1,3]],['Emprendimiento',[2]],['Agile / Scrum',[0,1]],['IA y agentes',[0]]],yrs:'años',
  letter:['Estimado equipo de selección:','Les escribo para expresar mi interés en unirme a su equipo. Soy un AI Product Manager que disfruta el momento en que el problema real de un cliente se convierte en un producto que la gente usa, y creo que mi experiencia liderando agentes de IA desde el discovery hasta producción puede aportar valor a su equipo.','En los últimos años he construido productos de punta a punta, y el camino que me trajo aquí no ha sido lineal. Cofundé una startup que diseñaba soluciones de crédito para pequeñas y medianas empresas, donde aprendí lo que significa ser dueño de un producto cuando cada decisión tiene un costo directo. Después lideré productos fintech y de crédito para clientes globales, trabajando con redes de pago y bancos en plataformas donde cumplimiento, riesgo y experiencia de usuario debían convivir. Hoy trabajo en un ambiente donde la IA es la herramienta que mejora la productividad y acelera la creación de valor.','En mi rol actual en Distrito lidero el ciclo completo de creación de agentes de IA para clientes enterprise. Empieza con el discovery: sentarme con equipos académicos, de tecnología y de operaciones para entender sus procesos y los dolores que de verdad los frenan. A partir de ahí construyo la propuesta de valor, defino el alcance y los casos de uso, y diseño el producto con el equipo de desarrollo, coordinando personas entre México y Brasil. He llevado un agente conversacional de piloto a producción, lo evolucioné de reactivo a proactivo y gestioné un ecosistema multiagente con un portafolio amplio de casos de uso interconectados, siempre con gobernanza y privacidad de datos al centro.','Este trabajo me enseñó dos cosas que hoy llevo a cada producto. De la IA aprendí a ser honesto sobre lo que los modelos pueden y no pueden hacer, a definir casos de uso realistas y a equilibrar desempeño con costo de tokens y ROI. Del análisis de datos aprendí a definir los KPIs correctos, leer el comportamiento del usuario y dejar que la evidencia, no la opinión, guíe las decisiones. También construyo con mis propias manos: uso herramientas como Claude Code y Cursor para prototipar, crear artefactos y probar ideas antes de que lleguen al backlog.','Lo que me entusiasma de esta oportunidad es aportar mi combinación de experiencia en producto, negocio e IA a nuevos retos, y aprender de un equipo que está construyendo el futuro de este campo.','Gracias por su tiempo y consideración. Con gusto platicaría sobre cómo puedo contribuir.','Saludos cordiales,']
 },
@@ -787,7 +806,7 @@ en:{
  edu:[['Master’s in Big Data & Analytics','2022 – 2023'],['Bachelor’s in Economics','2013 – 2019'],['Diploma in Corporate Finance','2019 – 2020']],
  langs:[['Spanish','Native'],['English','C1'],['Portuguese','B1, in progress']],
  tlL:['Scope','What I took away'],
- eduL:'Education',edu2:[['Bachelor’s in Economics',2013,2019.5],['Diploma in Finance',2019.5,2021],['Master’s in Big Data',2022,2024]],in:'In',now:'present',
+ eduL:'Education',desc:'Description',res:'Results',close:'Close',edu2:[['Bachelor’s in Economics',2013,2019.5],['Diploma in Finance',2019.5,2021],['Master’s in Big Data',2022,2024]],in:'In',now:'present',
  dom:[['Product management',[0,1,2,3]],['Fintech and credit',[1,2]],['Retail and consumer',[1,3]],['Entrepreneurship',[2]],['Agile / Scrum',[0,1]],['AI and agents',[0]]],yrs:'years',
  letter:['Dear Hiring Team,','I am writing to express my interest in joining your team. I am an AI Product Manager who enjoys the moment when a client’s real problem turns into a product that people actually use, and I believe my experience leading AI agents from discovery to production can add value to your team.','Over the past years I have built products end to end, and the path that got me here has been anything but linear. I co-founded a startup that designed credit solutions for small and medium businesses, where I learned what it means to own a product when every decision has a direct cost. Later, I led fintech and credit products for global clients, working with card networks and banks on platforms where compliance, risk and user experience had to coexist. Today I work in an environment where AI is the tool that boosts productivity and accelerates value creation.','In my current role at Distrito, I lead the full creation cycle of AI agents for enterprise clients. It starts with discovery: sitting with academic, technology and operations teams to understand their processes and the pain points that really slow them down. From there I build the value proposal, define the scope and use cases, and design the product with the development team, coordinating people between Mexico and Brazil. I have taken a conversational agent from pilot to production, evolved it from reactive to proactive, and managed a multi-agent ecosystem with a large portfolio of interconnected use cases, always with data governance and privacy compliance at the core.','This work has taught me two things I now bring to every product. From AI, I learned to be honest about what models can and cannot do, to scope realistic use cases, and to balance performance with token costs and ROI. From data analytics, I learned to define the right KPIs, read user behavior and let evidence, not opinion, drive decisions. I also build with my own hands: I use tools like Claude Code and Cursor to prototype, create artifacts and test ideas before they reach the backlog.','What excites me about this opportunity is the chance to bring my mix of product, business and AI experience to new challenges, and to learn from a team that is building the future of this space.','Thank you for your time and consideration. I would be glad to talk about how I can contribute.','Best regards,']
 }};
@@ -814,7 +833,7 @@ function renderMap(){
 }
 /* ---------- timeline ---------- */
 var TLD=[[2026,2027],[2021.92,2025.67],[2019,2024],[2016.25,2019]];
-var Y0=2016,Y1=2027,year=2026,domSel=-1,playT=null;
+var Y0=2016,Y1=2027,year=2026,domSel=-1,playT=null,yOpen=false;
 function pct(y){return Math.max(0,Math.min(100,(y-Y0)/(Y1-Y0)*100))}
 function unionYears(ix){var iv=ix.map(function(i){return TLD[i].slice()}).sort(function(a,b){return a[0]-b[0]});var tot=0,cs=null,ce=null;iv.forEach(function(p){if(cs===null){cs=p[0];ce=p[1]}else if(p[0]<=ce){ce=Math.max(ce,p[1])}else{tot+=ce-cs;cs=p[0];ce=p[1]}});if(cs!==null)tot+=ce-cs;return tot}
 function renderTL(){
@@ -825,17 +844,27 @@ function renderTL(){
     var hd=el('div','g-head');hd.style.left=pct(year+.5)+'%';tr.appendChild(hd);g.appendChild(tr)});
   var lab=el('div','g-lab');lab.appendChild(el('b','',d.eduL));g.appendChild(lab);
   var tr=el('div','g-track');d.edu2.forEach(function(e){var b=el('div','g-bar edu'+(dom?' dim':''),e[0]);b.style.left=pct(e[1])+'%';b.style.width=(pct(e[2])-pct(e[1]))+'%';b.title=e[0];tr.appendChild(b)});var hd=el('div','g-head');hd.style.left=pct(year+.5)+'%';tr.appendChild(hd);g.appendChild(tr);
-  g.appendChild(el('div',''));var ax=el('div','g-axis');for(var y=Y0;y<=2026;y++){var s=el('span','',String(y));s.style.left=pct(y+.5)+'%';ax.appendChild(s)}g.appendChild(ax);
+  g.appendChild(el('div',''));var ax=el('div','g-axis');for(var y=Y0;y<=2026;y++){(function(y){var s=el('button','',String(y));s.type='button';s.setAttribute('aria-pressed',String(yOpen&&y===year));s.setAttribute('aria-expanded',String(yOpen&&y===year));s.style.left=pct(y+.5)+'%';s.addEventListener('click',function(){stopPlay();if(yOpen&&year===y){yOpen=false}else{yOpen=true;year=y}renderTL()});ax.appendChild(s)})(y)}g.appendChild(ax);
   $('yr').textContent=String(year);$('slider').value=String(year);
   var yn=clear($('ynote'));yn.appendChild(el('b','',d.in+' '+year+':'));
   [3,2,1,0].forEach(function(i){if(year>=Math.floor(TLD[i][0])&&year<TLD[i][1])yn.appendChild(el('span','tag',d.tl[i].t+' · '+d.tl[i].o))});
   d.edu2.forEach(function(e){if(year>=Math.floor(e[1])&&year<e[2])yn.appendChild(el('span','tag',e[0]))});
+  renderYearDetail();
   var it=d.tl[tlSel],det=clear($('tlDetail'));
   det.appendChild(el('p','over',it.y));det.appendChild(el('h3','',it.t));det.appendChild(el('p','meta',it.o));det.appendChild(el('p','sum',it.sum));
   var ul=el('ul');it.pts.forEach(function(p){ul.appendChild(el('li','',p))});det.appendChild(ul);
   var gg=el('div','tl-grid');[[d.tlL[0],it.scope],[d.tlL[1],it.learn]].forEach(function(p){var c=el('div');c.appendChild(el('h4','',p[0]));c.appendChild(el('p','',p[1]));gg.appendChild(c)});det.appendChild(gg);
   var tg=el('div','tags');it.tags.forEach(function(x){tg.appendChild(el('span','tag',x))});det.appendChild(tg);
   renderDomains();
+}
+function renderYearDetail(){
+  var d=L(),box=clear($('ydet'));if(!yOpen)return;
+  var w=el('div','ydet'),h=el('div','ydet-h');h.appendChild(el('h3','',d.in+' '+year));var cb=el('button','',d.close);cb.type='button';cb.addEventListener('click',function(){yOpen=false;renderTL()});h.appendChild(cb);w.appendChild(h);
+  [0,1,2,3].forEach(function(i){if(!(year>=Math.floor(TLD[i][0])&&year<TLD[i][1]))return;var it=d.tl[i],c=el('div','yrole');var hd=el('div','hd');hd.appendChild(el('b','',it.t+' · '+it.o));hd.appendChild(el('span','',it.y));c.appendChild(hd);
+    var l=el('div');l.appendChild(el('h4','',d.desc));l.appendChild(el('p','',it.sum));l.appendChild(el('h4','',d.tlL[0]));l.appendChild(el('p','',it.scope));c.appendChild(l);
+    var r=el('div');r.appendChild(el('h4','',d.res));var ul=el('ul');it.pts.forEach(function(p){ul.appendChild(el('li','',p))});r.appendChild(ul);c.appendChild(r);w.appendChild(c)});
+  d.edu2.forEach(function(e){if(year>=Math.floor(e[1])&&year<e[2]){var c=el('div','yrole edu');var hd=el('div','hd');hd.appendChild(el('b','',e[0]));hd.appendChild(el('span','',d.eduL));c.appendChild(hd);w.appendChild(c)}});
+  box.appendChild(w);
 }
 function renderDomains(){
   var d=L(),box=clear($('domains')),vals=d.dom.map(function(x){return unionYears(x[1])}),max=Math.max.apply(null,vals);
